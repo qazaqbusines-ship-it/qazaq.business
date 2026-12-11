@@ -4,942 +4,2826 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#10100f">
 <meta name="description" content="QAZAQ BUSINESS — деловое медиа о бизнесе, экономике и предпринимательстве Казахстана.">
-<title>QAZAQ BUSINESS — Бизнес начинается с понимания</title>
+<title>QAZAQ BUSINESS — Деловое медиа Казахстана</title>
 
 <style>
-:root{
-  --bg:#0b0d10;
-  --panel:#141920;
-  --panel2:#1b222b;
-  --gold:#d7b56d;
-  --gold2:#f0d79d;
-  --white:#f4f1e9;
-  --muted:#a6adb6;
-  --line:#303945;
+:root {
+  --bg: #10100f;
+  --panel: #181817;
+  --panel2: #20201e;
+  --gold: #c9a45c;
+  --gold-light: #e4c98f;
+  --white: #f4f1e9;
+  --muted: #a6a39b;
+  --line: rgba(255,255,255,.11);
+  --max: 1180px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.6
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.container{width:min(1160px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:50;
-  background:#0b0d10ed;backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)
+
+a { color: inherit; text-decoration: none; }
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+.container {
+  width: min(var(--max), 92%);
+  margin: auto;
 }
-.header-inner{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px
+
+.topline {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 10px 0;
+  text-transform: uppercase;
 }
-.logo{
-  color:var(--gold);font-family:Georgia,serif;
-  font-size:23px;letter-spacing:3px;font-weight:bold;
-  white-space:nowrap
+
+.topline-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
 }
-.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--muted)}
-nav{display:flex;gap:5px;flex-wrap:wrap}
-nav button{
-  background:transparent;border:0;color:var(--muted);
-  padding:10px 11px;border-radius:6px;font-size:13px
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,16,15,.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
-nav button:hover,nav button.active{
-  background:#252a30;color:var(--gold2)
+
+.header-inner {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
-.mobile-menu{display:none}
-.page{display:none;min-height:70vh}
-.page.active{display:block}
-.hero{
-  min-height:480px;display:flex;align-items:center;
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span { color: var(--gold); }
+
+.logo small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 400;
+  margin-top: -3px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 12px;
+  color: #d0cec7;
+  transition: .2s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.menu-button {
+  display: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--white);
+  padding: 8px 12px;
+}
+
+.hero {
+  padding: 95px 0 85px;
+  border-bottom: 1px solid var(--line);
   background:
-  linear-gradient(90deg,#0b0d10 0%,#0b0d10df 48%,#0b0d1080 100%),
-  url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800") center/cover;
-  border-bottom:1px solid var(--line)
+    radial-gradient(ellipse at 85% 30%, rgba(201,164,92,.13), transparent 38%),
+    linear-gradient(120deg, #10100f, #171713);
 }
-.hero-content{padding:75px 0;max-width:720px}
-.eyebrow{
-  color:var(--gold);font-size:11px;letter-spacing:3px;
-  text-transform:uppercase;font-weight:bold
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
 }
-h1,h2,h3,p{margin-top:0}
-h1{
-  font:clamp(42px,7vw,76px)/1.05 Georgia,serif;
-  margin:20px 0
+
+.hero h1 {
+  max-width: 850px;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.04;
+  letter-spacing: -2px;
 }
-h2{font:clamp(28px,4vw,42px) Georgia,serif}
-h3{font-size:19px}
-.gold{color:var(--gold)}
-.muted{color:var(--muted)}
-.hero p{max-width:560px;color:#c1c5ca;font-size:17px}
-.btn{
-  display:inline-block;background:var(--gold);color:#17130b;
-  padding:12px 20px;border:0;border-radius:4px;
-  font-weight:bold;margin:8px 7px 0 0
+
+.hero h1 span { color: var(--gold); }
+
+.hero-description {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-top: 25px;
 }
-.btn:hover{background:var(--gold2)}
-.btn-outline{
-  background:transparent;color:var(--gold);
-  border:1px solid var(--gold)
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 34px;
 }
-.section{padding:65px 0}
-.section-head{
-  display:flex;align-items:end;justify-content:space-between;
-  gap:20px;margin-bottom:25px
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 21px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #17140e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .2s;
 }
-.section-head p{color:var(--muted);margin-bottom:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:9px;overflow:hidden;display:flex;
-  flex-direction:column;min-width:0
+
+.btn:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
 }
-.card-body{padding:20px;display:flex;flex-direction:column;flex:1}
-.card h3{margin:8px 0}
-.card p{color:var(--muted);font-size:14px}
-.card-image{height:185px;object-fit:cover;width:100%;background:#202832}
-.card .more{
-  color:var(--gold);font-weight:bold;font-size:13px;
-  margin-top:auto;padding-top:12px;display:inline-block
+
+.btn-outline {
+  color: var(--white);
+  background: transparent;
+  border-color: var(--line);
 }
-.tag{
-  color:var(--gold);font-size:10px;letter-spacing:2px;
-  text-transform:uppercase
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: transparent;
 }
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  border:1px solid var(--line);border-radius:8px;
-  margin:30px 0;background:var(--panel)
+
+.section {
+  padding: 75px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 100px;
 }
-.stat{padding:22px;text-align:center}
-.stat+ .stat{border-left:1px solid var(--line)}
-.stat strong{display:block;font:32px Georgia;color:var(--gold)}
-.stat span{font-size:12px;color:var(--muted)}
-.page-intro{padding:55px 0 25px}
-.page-intro p{color:var(--muted);max-width:720px}
-.toolbar{
-  display:grid;grid-template-columns:1fr 230px;
-  gap:12px;margin:22px 0
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 32px;
 }
-.field{
-  width:100%;padding:13px 15px;border-radius:6px;
-  background:var(--panel);border:1px solid var(--line);
-  color:var(--white);outline:none
+
+.section-kicker {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
 }
-.field:focus{border-color:var(--gold)}
-.alpha{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
-.alpha button{
-  background:var(--panel);color:var(--muted);
-  border:1px solid var(--line);padding:6px 9px;border-radius:4px
+
+.section-title {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  line-height: 1.15;
 }
-.alpha button:hover{color:var(--gold);border-color:var(--gold)}
-.result-count{color:var(--muted);font-size:13px;margin:12px 0}
-.notice{
-  padding:16px;border:1px solid #665533;
-  background:#211d14;color:#e0d2b2;
-  border-radius:7px;font-size:13px;margin:20px 0
+
+.section-note {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 390px;
 }
-.article-layout{
-  display:grid;grid-template-columns:1.7fr 1fr;
-  gap:25px
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
 }
-.article-feature{
-  min-height:300px;padding:30px;display:flex;
-  flex-direction:column;justify-content:end;
-  background:linear-gradient(0deg,#090b0eeF,transparent),
-  url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200") center/cover;
-  border:1px solid var(--line);border-radius:9px
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px;
+  min-height: 190px;
+  transition: .25s;
 }
-.article-feature h2{max-width:600px}
-.side-list{display:grid;gap:12px}
-.side-item{
-  background:var(--panel);padding:17px;
-  border:1px solid var(--line);border-radius:7px
+
+.card:hover {
+  border-color: rgba(201,164,92,.6);
+  transform: translateY(-3px);
 }
-.side-item h3{font-size:16px;margin:6px 0}
-.side-item p{font-size:13px;color:var(--muted);margin:0}
-.article-text{
-  max-width:800px;margin:30px auto;
-  color:#d6d8db;font-size:16px
+
+.card-number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 28px;
+  margin-bottom: 22px;
 }
-.article-text h2,.article-text h3{color:var(--white);margin-top:30px}
-.article-text p{margin-bottom:18px}
-.article-text a{color:var(--gold);text-decoration:underline}
-footer{
-  border-top:1px solid var(--line);margin-top:60px;
-  padding:35px 0;color:var(--muted)
+
+.card h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 10px;
 }
-.footer-inner{
-  display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:20px
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
 }
-.footer-brand{color:var(--gold);font:22px Georgia;letter-spacing:2px}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}
-.modal{
-  display:none;position:fixed;inset:0;background:#000c;
-  z-index:100;align-items:center;justify-content:center;padding:15px
+
+.gold-line {
+  width: 42px;
+  height: 2px;
+  background: var(--gold);
+  margin: 15px 0;
 }
-.modal.open{display:flex}
-.modal-box{
-  width:min(700px,100%);max-height:85vh;overflow:auto;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;padding:28px;position:relative
+
+.placeholder {
+  border: 1px dashed rgba(201,164,92,.35);
+  background: rgba(201,164,92,.035);
+  padding: 28px;
+  color: var(--muted);
+  font-size: 14px;
 }
-.modal-close{
-  position:absolute;right:14px;top:10px;
-  border:0;background:none;color:white;font-size:28px
+
+.placeholder strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 8px;
 }
-.modal-box p{color:#c1c6cc}
-.source-link{color:var(--gold);text-decoration:underline}
-.empty{
-  grid-column:1/-1;padding:30px;text-align:center;
-  color:var(--muted);border:1px dashed var(--line)
+
+.search-box {
+  width: 100%;
+  max-width: 460px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--white);
+  outline: none;
+  margin-bottom: 22px;
 }
-@media(max-width:850px){
-  .header-inner{align-items:flex-start;padding:15px 0;flex-direction:column}
-  nav{width:100%}
-  nav button{padding:8px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .article-layout{grid-template-columns:1fr}
+
+.search-box:focus { border-color: var(--gold); }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
 }
-@media(max-width:560px){
-  .grid,.grid-2{grid-template-columns:1fr}
-  .toolbar{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  .stat+.stat{border-left:0;border-top:1px solid var(--line)}
-  .hero{min-height:420px}
-  .hero-content{padding:55px 0}
-  nav{display:grid;grid-template-columns:repeat(3,1fr)}
-  nav button{font-size:11px}
+
+.filter-button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  font-size: 11px;
+}
+
+.filter-button.active,
+.filter-button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  margin-top: 50px;
+}
+
+.stat {
+  padding: 23px;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child { border-right: 0; }
+
+.stat strong {
+  display: block;
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.about-layout p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+footer {
+  padding: 45px 0;
+  background: #0b0b0a;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0,0,0,.85);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal.active {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.modal-content {
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  width: min(760px, 100%);
+  margin: 40px auto;
+  padding: 35px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font-size: 25px;
+}
+
+#modalBody { color: #d0cec7; }
+
+#modalBody h2 {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-weight: 400;
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+#modalBody p { margin: 14px 0; }
+
+@media(max-width: 850px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 86px;
+    left: 0;
+    right: 0;
+    background: #141412;
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav.open { display: flex; flex-direction: column; align-items: flex-start; }
+  .menu-button { display: block; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 560px) {
+  .topline-inner { flex-direction: column; gap: 3px; }
+  .hero { padding: 65px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .about-layout { grid-template-columns: 1fr; gap: 20px; }
+  .section { padding: 55px 0; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .modal-content { padding: 25px 18px; }
 }
 </style>
 </head>
 
 <body>
+
+<div class="topline">
+  <div class="container topline-inner">
+    <span>Деловое медиа Казахстана</span>
+    <span>Бизнес · Экономика · Предпринимательство</span>
+  </div>
+</div>
+
 <header>
   <div class="container header-inner">
-    <a href="#" class="logo" onclick="showPage('home');return false">
-      QAZAQ BUSINESS
-      <small>БИЗНЕС • ЭКОНОМИКА • ИННОВАЦИИ</small>
+    <a href="#home" class="logo">
+      QAZAQ<span>.</span>BUSINESS
+      <small>BUSINESS & ECONOMY MEDIA</small>
     </a>
+
+    <button class="menu-button" onclick="toggleMenu()">МЕНЮ ☰</button>
+
     <nav id="mainNav">
-      <button class="active" data-page="home">Главная</button>
-      <button data-page="journal">Журнал</button>
-      <button data-page="news">Новости</button>
-      <button data-page="analytics">Аналитика</button>
-      <button data-page="dictionary">Словарь</button>
-      <button data-page="heroes">Герои страны</button>
-      <button data-page="about">О проекте</button>
+      <a href="#journal">Журнал</a>
+      <a href="#news">Новости</a>
+      <a href="#analytics">Аналитика</a>
+      <a href="#dictionary">Словарь</a>
+      <a href="#people">Предприниматели</a>
+      <a href="#about">О проекте</a>
     </nav>
   </div>
 </header>
 
 <main>
-<!-- ГЛАВНАЯ -->
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="container hero-content">
-      <div class="eyebrow">Независимое деловое медиа Казахстана</div>
-      <h1>Бизнес начинается <span class="gold">с понимания.</span></h1>
-      <p>Новости, аналитика, предпринимательство и истории людей, которые формируют экономику Казахстана.</p>
-      <button class="btn" onclick="showPage('journal')">Читать журнал</button>
-      <button class="btn btn-outline" onclick="showPage('dictionary')">Изучать бизнес</button>
-    </div>
-  </div>
 
+<section class="hero" id="home">
   <div class="container">
+    <div class="eyebrow">Новая деловая повестка Казахстана</div>
+
+    <h1>
+      Бизнес — это<br>
+      больше, чем <span>деньги.</span>
+    </h1>
+
+    <p class="hero-description">
+      QAZAQ BUSINESS — независимый информационный проект
+      о предпринимательстве, экономике, финансах и людях,
+      которые формируют деловую среду Казахстана.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#journal">ЧИТАТЬ ЖУРНАЛ</a>
+      <a class="btn btn-outline" href="#people">ИСТОРИИ БИЗНЕСА</a>
+    </div>
+
     <div class="stats">
-      <div class="stat"><strong>01</strong><span>Деловое медиа</span></div>
-      <div class="stat"><strong>KZ</strong><span>Фокус на Казахстане</span></div>
-      <div class="stat"><strong>360°</strong><span>Взгляд на экономику</span></div>
-    </div>
-
-    <section class="section">
-      <div class="section-head">
-        <div><div class="eyebrow">Редакционный выбор</div><h2>Главное в QAZAQ BUSINESS</h2></div>
+      <div class="stat">
+        <strong>01</strong>
+        <span>Деловой журнал</span>
       </div>
-      <div class="grid">
-        <article class="card">
-          <img class="card-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="Финансовая аналитика">
-          <div class="card-body"><span class="tag">Аналитика</span><h3>Как читать экономические показатели</h3><p>Разбираемся в цифрах, которые помогают понять состояние экономики.</p><a class="more" href="#" onclick="showPage('analytics');return false">Перейти →</a></div>
-        </article>
-        <article class="card">
-          <img class="card-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700" alt="Команда предпринимателей">
-          <div class="card-body"><span class="tag">Предпринимательство</span><h3>Люди, создающие бизнес</h3><p>Истории основателей, руководителей и компаний Казахстана.</p><a class="more" href="#" onclick="showPage('heroes');return false">Читать →</a></div>
-        </article>
-        <article class="card">
-          <img class="card-image" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700" alt="Работа с документами">
-          <div class="card-body"><span class="tag">Образование</span><h3>Бизнес простыми словами</h3><p>Понятные определения терминов, финансов и управления.</p><a class="more" href="#" onclick="showPage('dictionary');return false">Открыть словарь →</a></div>
-        </article>
+      <div class="stat">
+        <strong>KZ</strong>
+        <span>Фокус на Казахстане</span>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><div><div class="eyebrow">Свежие материалы</div><h2>Издание и новости</h2></div><button class="btn btn-outline" onclick="showPage('news')">Все новости</button></div>
-      <div id="homeNews" class="grid"></div>
-    </section>
+      <div class="stat">
+        <strong>BUSINESS</strong>
+        <span>Практические знания</span>
+      </div>
+      <div class="stat">
+        <strong>2026</strong>
+        <span>Год запуска проекта</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ЖУРНАЛ -->
-<section id="journal" class="page">
+<section class="section" id="journal">
   <div class="container">
-    <div class="page-intro">
-      <div class="eyebrow">QAZAQ BUSINESS magazine</div>
-      <h1>Журнал <span class="gold">QAZAQ BUSINESS</span></h1>
-      <p>Большие темы о казахстанской экономике, предпринимательстве, технологиях и людях.</p>
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">01 / Журнал</div>
+        <h2 class="section-title">Деловой журнал</h2>
+      </div>
+      <p class="section-note">
+        Архив выпусков, материалы по неделям и подробные статьи
+        о бизнесе и экономике.
+      </p>
     </div>
-    <div class="grid">
-      <article class="card">
-        <img class="card-image" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="Деловой офис">
-        <div class="card-body"><span class="tag">Специальный выпуск</span><h3>Экономика Казахстана: новые возможности</h3><p>Обзор ключевых направлений развития и деловой среды.</p><span class="more" onclick="openArticle('issue1')">Открыть выпуск →</span></div>
-      </article>
-      <article class="card">
-        <img class="card-image" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700" alt="Современная архитектура">
-        <div class="card-body"><span class="tag">Бизнес</span><h3>Предпринимательство нового поколения</h3><p>Как меняются подходы к созданию и развитию компаний.</p><span class="more" onclick="openArticle('issue2')">Читать →</span></div>
-      </article>
-      <article class="card">
-        <img class="card-image" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700" alt="Технологическая команда">
-        <div class="card-body"><span class="tag">Технологии</span><h3>Цифровая экономика</h3><p>Технологии, которые меняют привычные отрасли.</p><span class="more" onclick="openArticle('issue3')">Читать →</span></div>
-      </article>
+
+    <div id="journalContent" class="placeholder">
+      <strong>Архив журнала</strong>
+      Здесь появятся выпуски по месяцам и неделям,
+      полноценные статьи и тематические подборки.
     </div>
-    <div class="notice">Это стартовые редакционные материалы и макеты выпусков. Перед публикацией фактические данные, даты и статистику необходимо проверить и дополнить источниками.</div>
   </div>
 </section>
 
-<!-- НОВОСТИ -->
-<section id="news" class="page">
+<section class="section" id="news">
   <div class="container">
-    <div class="page-intro"><div class="eyebrow">Информационная лента</div><h1>Новости <span class="gold">бизнеса</span></h1><p>Экономика, рынки, компании, технологии и предпринимательство Казахстана.</p></div>
-    <div class="toolbar">
-      <input class="field" id="newsSearch" placeholder="Поиск по новостям...">
-      <select class="field" id="newsCategory"><option value="">Все категории</option><option>Экономика</option><option>Бизнес</option><option>Технологии</option><option>Финансы</option></select>
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">02 / Новости</div>
+        <h2 class="section-title">Новости бизнеса</h2>
+      </div>
+      <p class="section-note">
+        Важные события Казахстана и мирового рынка
+        с датами и ссылками на источники.
+      </p>
     </div>
-    <div id="newsGrid" class="grid"></div>
-    <p class="result-count" id="newsCount"></p>
+
+    <div id="newsContent" class="placeholder">
+      <strong>Новостная лента</strong>
+      Здесь будут новости с датами, категориями,
+      кратким разбором и ссылками на первоисточники.
+    </div>
   </div>
 </section>
 
-<!-- АНАЛИТИКА -->
-<section id="analytics" class="page">
+<section class="section" id="analytics">
   <div class="container">
-    <div class="page-intro"><div class="eyebrow">Разбор и объяснение</div><h1>Экономическая <span class="gold">аналитика</span></h1><p>Не просто заголовки, а контекст, причины, цифры и последствия.</p></div>
-    <div class="grid">
-      <article class="card"><img class="card-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700" alt="График финансового рынка"><div class="card-body"><span class="tag">Финансы</span><h3>Как устроен финансовый рынок</h3><p>Основные участники, инструменты и принципы работы рынка.</p><span class="more" onclick="openArticle('analysis1')">Читать разбор →</span></div></article>
-      <article class="card"><img class="card-image" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700" alt="Финансовые документы"><div class="card-body"><span class="tag">Экономика</span><h3>Что такое инфляция</h3><p>Почему меняются цены и как это отражается на покупательной способности.</p><span class="more" onclick="openArticle('analysis2')">Читать разбор →</span></div></article>
-      <article class="card"><img class="card-image" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=700" alt="Деловая встреча"><div class="card-body"><span class="tag">Предпринимательство</span><h3>Из чего складывается прибыль компании</h3><p>Выручка, себестоимость, расходы и итоговый финансовый результат.</p><span class="more" onclick="openArticle('analysis3')">Читать разбор →</span></div></article>
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">03 / Аналитика</div>
+        <h2 class="section-title">Экономика под микроскопом</h2>
+      </div>
+      <p class="section-note">
+        Разбор рынков, отраслей, предпринимательских возможностей
+        и экономических процессов.
+      </p>
+    </div>
+
+    <div id="analyticsContent" class="grid">
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>Экономика Казахстана</h3>
+        <div class="gold-line"></div>
+        <p>Макроэкономика, отрасли, производство и развитие регионов.</p>
+      </div>
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>Рынки и компании</h3>
+        <div class="gold-line"></div>
+        <p>Как устроены компании, рынки и конкурентная среда.</p>
+      </div>
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>Финансы</h3>
+        <div class="gold-line"></div>
+        <p>Финансовые понятия, показатели и принципы управления.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- БИЗНЕС-СЛОВАРЬ -->
-<section id="dictionary" class="page">
+<section class="section" id="dictionary">
   <div class="container">
-    <div class="page-intro"><div class="eyebrow">Образовательный раздел</div><h1>Бизнес-<span class="gold">словарь</span></h1><p>Экономические, финансовые и предпринимательские термины простым языком — с примерами из жизни.</p></div>
-    <div class="toolbar">
-      <input class="field" id="termSearch" placeholder="Найти термин или объяснение...">
-      <select class="field" id="termCategory"><option value="">Все категории</option></select>
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">04 / Образование</div>
+        <h2 class="section-title">Бизнес-словарь</h2>
+      </div>
+      <p class="section-note">
+        Понятные объяснения экономических и деловых терминов
+        с примерами из реальной жизни.
+      </p>
     </div>
-    <div id="alphabet" class="alpha"></div>
-    <p class="result-count" id="termCount"></p>
-    <div id="termGrid" class="grid"></div>
+
+    <div id="dictionaryContent" class="placeholder">
+      <strong>Словарь предпринимателя</strong>
+      Здесь будет большая база терминов с поиском,
+      категориями и подробными объяснениями.
+    </div>
   </div>
 </section>
 
-<!-- ГЕРОИ КАЗАХСТАНА -->
-<section id="heroes" class="page">
+<section class="section" id="people">
   <div class="container">
-    <div class="page-intro"><div class="eyebrow">Люди и компании</div><h1>Герои <span class="gold">Казахстана</span></h1><p>Предприниматели, основатели и руководители, чья деятельность заслуживает изучения.</p></div>
-    <div class="notice"><b>Редакционный принцип.</b> Публикация профиля не означает подтверждения безупречности капитала или отсутствия скандалов. Мы отделяем проверенные факты от оценок, указываем источники и учитываем подтверждённые сведения о судебных и регуляторных разбирательствах. Отсутствие найденных публикаций не является доказательством отсутствия проблем.</div>
-    <div class="toolbar">
-      <input class="field" id="heroSearch" placeholder="Имя, компания или отрасль...">
-      <select class="field" id="heroCategory"><option value="">Все отрасли</option></select>
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">05 / Люди</div>
+        <h2 class="section-title">Предприниматели Казахстана</h2>
+      </div>
+      <p class="section-note">
+        Биографии, профессиональный путь, проекты,
+        достижения и влияние на экономику.
+      </p>
     </div>
-    <p class="result-count" id="heroCount"></p>
-    <div id="heroGrid" class="grid"></div>
+
+    <div id="peopleContent" class="placeholder">
+      <strong>Истории предпринимателей</strong>
+      Здесь будут подробные биографии известных
+      предпринимателей и создателей компаний Казахстана.
+    </div>
   </div>
 </section>
 
-<!-- О ПРОЕКТЕ -->
-<section id="about" class="page">
+<section class="section" id="about">
   <div class="container">
-    <div class="page-intro"><div class="eyebrow">Наша миссия</div><h1>О <span class="gold">QAZAQ BUSINESS</span></h1><p>Деловое медиа, которое помогает лучше понимать бизнес, экономику и возможности Казахстана.</p></div>
-    <div class="article-text">
-      <h2>Кто мы?</h2>
-      <p>QAZAQ BUSINESS — информационно-образовательный проект о предпринимательстве, экономике, финансах и развитии компаний в Казахстане.</p>
-      <h2>Что мы делаем?</h2>
-      <p>Публикуем материалы о деловой среде, объясняем сложные экономические понятия, рассказываем о компаниях и людях, анализируем тенденции и собираем полезные знания в одном месте.</p>
-      <h2>Наши принципы</h2>
-      <p>Проверка информации, прозрачность источников, отделение фактов от мнений, понятный язык и уважение к читателю.</p>
-      <h2>Связаться с редакцией</h2>
-      <p>Email: <a href="mailto:qazaq.business@inbox.ru">qazaq.business@inbox.ru</a></p>
+    <div class="about-layout">
+      <div>
+        <div class="section-kicker">06 / О проекте</div>
+        <h2 class="section-title">Новый взгляд<br>на деловой мир.</h2>
+      </div>
+
+      <div>
+        <p>
+          QAZAQ BUSINESS — медиапроект, посвящённый развитию
+          предпринимательства, финансовой грамотности и деловой
+          культуры в Казахстане.
+        </p>
+        <p>
+          Наша задача — объяснять сложные экономические процессы
+          понятным языком, рассказывать истории компаний и людей,
+          а также помогать читателям лучше понимать устройство бизнеса.
+        </p>
+        <p>
+          Мы стремимся публиковать содержательные материалы,
+          отделять факты от мнений и указывать источники информации.
+        </p>
+        <a class="btn" href="mailto:qazaq.business@inbox.ru">
+          СВЯЗАТЬСЯ С РЕДАКЦИЕЙ
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- МОДАЛЬНОЕ ОКНО ДЛЯ МАТЕРИАЛОВ -->
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <div><div class="footer-brand">QAZAQ BUSINESS</div><p>Бизнес начинается с понимания.</p><small>© 2026 QAZAQ BUSINESS</small></div>
+    <div>
+      <div class="logo">QAZAQ<span>.</span>BUSINESS</div>
+      <div class="footer-copy">© 2026 QAZAQ BUSINESS. Все права защищены.</div>
+    </div>
+
     <div class="footer-links">
-      <a href="#" onclick="showPage('journal');return false">Журнал</a>
-      <a href="#" onclick="showPage('news');return false">Новости</a>
-      <a href="#" onclick="showPage('dictionary');return false">Словарь</a>
-      <a href="#" onclick="showPage('heroes');return false">Герои страны</a>
+      <a href="#about">О проекте</a>
       <a href="mailto:qazaq.business@inbox.ru">Контакты</a>
+      <a href="#home">Наверх ↑</a>
     </div>
   </div>
 </footer>
 
+<div class="modal" id="articleModal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <script>
-// ==========================================
-// QAZAQ BUSINESS — ОСНОВНАЯ ЛОГИКА
-// ==========================================
-
-const $ = selector => document.querySelector(selector);
-
-function showPage(id){
-  document.querySelectorAll('.page').forEach(page=>{
-    page.classList.toggle('active',page.id===id);
-  });
-  document.querySelectorAll('[data-page]').forEach(button=>{
-    button.classList.toggle('active',button.dataset.page===id);
-  });
-  window.scrollTo({top:0,behavior:'smooth'});
+function toggleMenu() {
+  document.getElementById("mainNav").classList.toggle("open");
 }
 
-document.querySelectorAll('[data-page]').forEach(button=>{
-  button.addEventListener('click',()=>showPage(button.dataset.page));
+document.querySelectorAll("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mainNav").classList.remove("open");
+  });
 });
 
-function openModal(title,content){
-  $('#modalContent').innerHTML=`
-    <div class="eyebrow">QAZAQ BUSINESS</div>
-    <h2>${title}</h2>
-    <div>${content}</div>
+function openModal(html) {
+  document.getElementById("modalBody").innerHTML = html;
+  document.getElementById("articleModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("articleModal").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+function closeModalOutside(event) {
+  if (event.target.id === "articleModal") closeModal();
+}
+
+
+// ==========================================
+// ЧАСТЬ 2. ЖУРНАЛ QAZAQ BUSINESS
+// ==========================================
+
+const JOURNAL = [
+{
+  id: 1,
+  date: "2026-12-11",
+  month: "Декабрь 2026",
+  week: "8–14 декабря",
+  category: "Аналитика",
+  title: "Экономика Казахстана: какие отрасли формируют будущее страны",
+  excerpt: "Почему развитие экономики зависит не только от добычи сырья и какие направления могут стать новыми точками роста.",
+  read: "8 минут",
+  paragraphs: [
+    "Экономика Казахстана исторически во многом связана с добычей и экспортом природных ресурсов. Нефть, газ, металлы и другие полезные ископаемые занимают важное место в структуре экспорта и государственных доходов. Однако долгосрочная устойчивость страны зависит от того, насколько успешно она сможет развивать другие отрасли.",
+    "Одним из перспективных направлений является обрабатывающая промышленность. Производство готовой продукции позволяет создавать дополнительные рабочие места, развивать инженерные компетенции и формировать более сложные цепочки добавленной стоимости. Вместо экспорта только сырья страна получает возможность производить материалы, оборудование и готовые товары.",
+    "Важную роль играет сельское хозяйство. Казахстан обладает значительными земельными ресурсами и опытом производства зерновых культур. Следующий этап развития — не только выращивание продукции, но и её переработка, хранение, упаковка и экспорт готовых продуктов питания.",
+    "Логистика также имеет стратегическое значение. Географическое положение Казахстана между крупными рынками создаёт возможности для развития транспортных коридоров, складской инфраструктуры, железнодорожных перевозок и международной торговли.",
+    "Отдельного внимания заслуживает цифровая экономика. Финансовые технологии, электронная коммерция, программное обеспечение и автоматизация помогают компаниям сокращать расходы и выходить на новые рынки. Для этого необходимы специалисты, инвестиции и качественная цифровая инфраструктура.",
+    "Главный вывод: диверсификация экономики — это не отказ от традиционных отраслей, а развитие дополнительных источников дохода. Чем больше в стране конкурентоспособных производств и услуг, тем устойчивее её экономика к внешним изменениям."
+  ],
+  conclusion: "Будущее экономики зависит от способности превращать природные, человеческие и географические преимущества в устойчивые конкурентные отрасли.",
+  source: "Редакционный аналитический материал QAZAQ BUSINESS. Для количественных выводов необходимо отдельно проверять актуальные данные Бюро национальной статистики и Национального банка РК."
+},
+{
+  id: 2,
+  date: "2026-12-10",
+  month: "Декабрь 2026",
+  week: "8–14 декабря",
+  category: "Предпринимательство",
+  title: "Как открыть бизнес в Казахстане: от идеи до первых клиентов",
+  excerpt: "Пошаговая логика запуска небольшого бизнеса: исследование рынка, расчёт расходов, регистрация и поиск покупателей.",
+  read: "7 минут",
+  paragraphs: [
+    "Начало бизнеса обычно связывают с идеей. Но сама по себе идея ещё не является бизнесом. Бизнес появляется тогда, когда существует конкретный клиент, у которого есть проблема или потребность, и предприниматель предлагает решение, за которое человек готов платить.",
+    "Первый этап — изучение рынка. Нужно понять, кто потенциальный покупатель, сколько таких людей может быть, какие решения уже существуют и почему клиент выберет именно ваше предложение. Полезно изучить конкурентов, цены, отзывы покупателей и качество обслуживания.",
+    "Второй этап — финансовый расчёт. Необходимо заранее определить стартовые расходы, регулярные затраты, себестоимость товара или услуги и предполагаемую выручку. В расчёт следует включить аренду, доставку, рекламу, налоги, упаковку, комиссии и возможные возвраты.",
+    "Третий этап — проверка спроса. Не всегда разумно сразу арендовать помещение или закупать большое количество товара. Иногда лучше начать с небольшой партии, тестовой услуги или предварительного списка заинтересованных клиентов. Это позволяет проверить гипотезу с меньшими затратами.",
+    "Четвёртый этап — официальное оформление деятельности. В Казахстане предпринимателю необходимо выбрать подходящую организационно-правовую форму и налоговый режим, проверить требования к лицензированию, регистрации и документам. Конкретные условия зависят от вида деятельности и действующего законодательства.",
+    "Пятый этап — продажи и работа с клиентами. Даже хороший продукт не гарантирует успеха, если покупатели о нём не знают. Предпринимателю важно определить каналы продвижения, выстроить коммуникацию, обеспечить качество обслуживания и собирать обратную связь.",
+    "После запуска необходимо регулярно сравнивать плановые показатели с фактическими. Если расходы растут быстрее выручки, нужно выяснить причину. Если реклама приводит посетителей, но не покупателей, возможно, проблема в цене, предложении или самом процессе продажи."
+  ],
+  conclusion: "Сильный старт — это не обязательно большой капитал. Это проверенная идея, понятная экономика, реальные клиенты и готовность предпринимателя учиться на результатах.",
+  source: "Редакционный образовательный материал QAZAQ BUSINESS. Не является юридической или налоговой консультацией."
+},
+{
+  id: 3,
+  date: "2026-12-09",
+  month: "Декабрь 2026",
+  week: "8–14 декабря",
+  category: "Финансы",
+  title: "Почему выручка не равна прибыли",
+  excerpt: "Компания может продавать на миллионы тенге и при этом практически ничего не зарабатывать. Объясняем разницу.",
+  read: "6 минут",
+  paragraphs: [
+    "Выручка — это общая сумма денег, полученная компанией от продажи товаров или услуг за определённый период. Прибыль — это финансовый результат после вычета соответствующих расходов. Эти понятия часто путают начинающие предприниматели.",
+    "Представим интернет-магазин, который за месяц продал товаров на 5 миллионов тенге. На первый взгляд результат кажется впечатляющим. Но из этой суммы необходимо оплатить закупку товара, доставку, рекламу, аренду, зарплаты, комиссии платёжных систем и другие расходы.",
+    "Допустим, закупка товаров обошлась в 3 миллиона тенге, доставка и упаковка — в 300 тысяч, реклама — в 400 тысяч, а остальные расходы составили 700 тысяч. В таком упрощённом примере после перечисленных расходов остаётся 600 тысяч тенге.",
+    "Важно различать валовую и чистую прибыль. Валовая прибыль обычно рассчитывается как выручка минус себестоимость проданных товаров или услуг. Чистая прибыль учитывает более широкий перечень расходов, включая административные затраты, проценты и налоги в зависимости от используемой методики расчёта.",
+    "Ещё один важный показатель — денежный поток. Он показывает фактическое движение денег. Компания может отразить продажу в учёте, но получить оплату от клиента позднее. Если при этом поставщикам нужно платить сейчас, возникает риск нехватки денежных средств.",
+    "Поэтому грамотный предприниматель следит не только за объёмом продаж, но и за маржинальностью, расходами, задолженностью клиентов и наличием денег на счетах."
+  ],
+  conclusion: "Высокая выручка сама по себе не доказывает успешность бизнеса. Важно понимать, сколько компания действительно зарабатывает и хватает ли ей денежных средств для работы.",
+  source: "Редакционный образовательный материал QAZAQ BUSINESS."
+},
+{
+  id: 4,
+  date: "2026-12-05",
+  month: "Декабрь 2026",
+  week: "1–7 декабря",
+  category: "Технологии",
+  title: "Искусственный интеллект в бизнесе: инструмент, а не волшебная кнопка",
+  excerpt: "Как компании используют ИИ для автоматизации, анализа информации и обслуживания клиентов.",
+  read: "7 минут",
+  paragraphs: [
+    "Искусственный интеллект постепенно становится частью повседневной работы компаний. Его используют для обработки обращений клиентов, подготовки документов, анализа больших массивов информации, прогнозирования спроса и автоматизации повторяющихся операций.",
+    "Для малого бизнеса особенно полезны инструменты, которые помогают экономить время. Например, автоматизация ответов на часто задаваемые вопросы позволяет быстрее обслуживать клиентов. Системы аналитики помогают находить закономерности в продажах, а инструменты обработки текста ускоряют подготовку описаний товаров и внутренних документов.",
+    "Однако внедрение ИИ не означает, что компания автоматически станет эффективнее. Если бизнес-процесс плохо организован, автоматизация может лишь ускорить существующие ошибки. Поэтому сначала необходимо понять, какую задачу требуется решить, а затем выбрать технологию.",
+    "Есть и риски. Автоматизированные системы могут допускать ошибки, выдавать неточные ответы или неправильно интерпретировать данные. Конфиденциальную информацию нельзя передавать неизвестным сервисам без оценки условий безопасности и правил обработки данных.",
+    "Особенно важно сохранять человеческий контроль там, где решения влияют на финансы, безопасность, права клиентов или репутацию компании. ИИ может помогать сотруднику, но ответственность за итоговое решение должна быть определена внутри организации.",
+    "Для казахстанского бизнеса внедрение технологий может стать способом повысить производительность и конкурентоспособность. Но результат зависит не от модного названия технологии, а от конкретной пользы для компании и её клиентов."
+  ],
+  conclusion: "Искусственный интеллект эффективен тогда, когда решает измеримую бизнес-задачу, а его результаты проверяются человеком.",
+  source: "Редакционный аналитический материал QAZAQ BUSINESS."
+},
+{
+  id: 5,
+  date: "2026-11-28",
+  month: "Ноябрь 2026",
+  week: "23–29 ноября",
+  category: "Менеджмент",
+  title: "Почему одни компании растут, а другие останавливаются",
+  excerpt: "Разбираем роль управления, процессов, команды и финансовой дисциплины в развитии компании.",
+  read: "7 минут",
+  paragraphs: [
+    "На раннем этапе многие компании зависят от своего основателя. Предприниматель лично общается с клиентами, контролирует продажи, закупки и качество. Такая модель может работать при небольшом объёме операций, но со временем превращается в ограничение.",
+    "Когда количество клиентов и сотрудников увеличивается, собственник физически не может контролировать каждую задачу. Компании требуются понятные процессы, распределение ответственности и система принятия решений.",
+    "Один из ключевых факторов роста — делегирование. Руководитель должен передавать сотрудникам не только отдельные поручения, но и необходимые полномочия, критерии качества и ответственность за результат.",
+    "Второй фактор — финансовая дисциплина. Рост продаж может сопровождаться увеличением расходов, запасов и задолженности. Если компания не контролирует денежный поток, расширение способно создать финансовые проблемы.",
+    "Третий фактор — работа с клиентами. Устойчивый бизнес строится не только на привлечении новых покупателей, но и на способности удерживать существующих. Качество продукта, своевременная доставка, честная коммуникация и работа с претензиями влияют на долгосрочную репутацию.",
+    "Наконец, компании необходима способность адаптироваться. Изменения спроса, появление новых конкурентов и развитие технологий требуют регулярного пересмотра стратегии. Руководитель должен оценивать результаты и корректировать действия на основании данных."
+  ],
+  conclusion: "Рост компании — это переход от управления отдельными задачами к управлению системой, в которой люди, процессы и финансы работают согласованно.",
+  source: "Редакционный образовательный материал QAZAQ BUSINESS."
+},
+{
+  id: 6,
+  date: "2026-11-20",
+  month: "Ноябрь 2026",
+  week: "16–22 ноября",
+  category: "Маркетинг",
+  title: "Бренд и репутация: почему доверие становится активом бизнеса",
+  excerpt: "Как формируется узнаваемость компании и почему обещания бренда должны совпадать с реальным опытом клиента.",
+  read: "6 минут",
+  paragraphs: [
+    "Бренд — это не только логотип, название или фирменные цвета. Это совокупность ассоциаций, ожиданий и впечатлений, которые возникают у людей при взаимодействии с компанией.",
+    "Репутация формируется через конкретный опыт. Если компания обещает быструю доставку, но регулярно нарушает сроки, рекламное сообщение начинает противоречить реальности. Если продукт соответствует заявленным характеристикам, а поддержка помогает решать проблемы, доверие постепенно укрепляется.",
+    "Для небольшого бизнеса репутация особенно важна. У него может не быть бюджета крупной компании на масштабную рекламу, но качественное обслуживание, прозрачные условия и рекомендации клиентов способны стать серьёзным преимуществом.",
+    "Маркетинг помогает донести ценность продукта до аудитории. Но он не должен заменять сам продукт. Реклама может привлечь первого покупателя, однако повторная покупка чаще зависит от качества, цены, сервиса и общего впечатления.",
+    "Компании полезно регулярно анализировать отзывы, причины возвратов, повторные покупки и обращения в поддержку. Эти данные показывают, какие элементы клиентского опыта требуют улучшения.",
+    "Доверие невозможно построить одной рекламной кампанией. Оно появляется в результате последовательных действий и сохраняется только тогда, когда компания выполняет свои обещания."
+  ],
+  conclusion: "Сильный бренд начинается не с красивого логотипа, а с устойчивого качества продукта и честного отношения к клиенту.",
+  source: "Редакционный образовательный материал QAZAQ BUSINESS."
+},
+{
+  id: 7,
+  date: "2026-11-12",
+  month: "Ноябрь 2026",
+  week: "9–15 ноября",
+  category: "Инвестиции",
+  title: "Инвестиционный климат Казахстана: что важно для инвестора",
+  excerpt: "Какие факторы учитываются при выборе страны и проекта для долгосрочных вложений.",
+  read: "8 минут",
+  paragraphs: [
+    "Инвестиционный климат — это совокупность экономических, правовых, политических и инфраструктурных условий, которые влияют на готовность инвесторов вкладывать капитал в определённую страну или регион.",
+    "Инвестор оценивает не только потенциальную прибыль. Для него важны предсказуемость законодательства, защита собственности, доступ к инфраструктуре, квалификация работников, размер рынка и возможность вывода средств в рамках действующих правил.",
+    "Для Казахстана значимыми преимуществами могут быть географическое положение, природные ресурсы, связи с региональными рынками и потенциал отдельных отраслей. Но наличие преимуществ ещё не гарантирует автоматического притока капитала.",
+    "Большое значение имеет качество деловой среды. Чем понятнее процедуры регистрации бизнеса, получения разрешений и исполнения договоров, тем проще компаниям планировать долгосрочные проекты.",
+    "Инвестиции бывают разными. Прямые инвестиции предполагают участие в создании или развитии предприятия и часто связаны с долгосрочным присутствием инвестора. Портфельные инвестиции обычно связаны с приобретением финансовых инструментов без непосредственного управления компанией.",
+    "Для устойчивого привлечения капитала важно, чтобы инвестиционные проекты приносили пользу не только инвестору, но и экономике: создавали рабочие места, развивали компетенции, повышали производительность и формировали дополнительные цепочки поставок."
+  ],
+  conclusion: "Конкурентный инвестиционный климат строится на сочетании возможностей рынка, надёжных институтов, инфраструктуры и доверия к правилам ведения бизнеса.",
+  source: "Редакционный аналитический материал QAZAQ BUSINESS."
+},
+{
+  id: 8,
+  date: "2026-11-03",
+  month: "Ноябрь 2026",
+  week: "2–8 ноября",
+  category: "Стартапы",
+  title: "Стартап: как проверить идею до крупных вложений",
+  excerpt: "Почему предпринимателю важно тестировать гипотезы и разговаривать с будущими клиентами до масштабного запуска.",
+  read: "6 минут",
+  paragraphs: [
+    "Стартап — это молодой проект, который ищет устойчивую и масштабируемую бизнес-модель. В отличие от обычного малого бизнеса, стартап часто строится вокруг идеи быстрого роста и возможности многократно увеличить число клиентов без пропорционального увеличения затрат.",
+    "Одна из главных ошибок начинающих команд — разработка продукта без проверки спроса. Создатели могут потратить месяцы на функции, которые будущим клиентам не нужны. Чтобы снизить риск, сначала необходимо сформулировать гипотезу: какую проблему решает продукт и для кого.",
+    "Следующий шаг — разговоры с потенциальными пользователями. Важно спрашивать не только нравится ли им идея, но и как они решают эту проблему сейчас, сколько времени или денег тратят и что мешает им получить нужный результат.",
+    "После исследования можно создать минимальную версию продукта. Её задача — проверить ключевую ценность, а не выглядеть как полностью готовая платформа. Иногда для тестирования достаточно простой страницы, прототипа или ограниченного набора функций.",
+    "Результаты необходимо измерять. Например, сколько людей заинтересовались предложением, сколько совершили целевое действие и сколько готовы платить. Положительные комментарии сами по себе не доказывают наличие устойчивого спроса.",
+    "Если гипотеза не подтверждается, команда может изменить продукт, аудиторию или способ монетизации. Такая корректировка — нормальная часть предпринимательского процесса, а не обязательно признак провала."
+  ],
+  conclusion: "Сначала проверяйте проблему и спрос, затем вкладывайте значительные ресурсы в разработку и масштабирование.",
+  source: "Редакционный образовательный материал QAZAQ BUSINESS."
+}
+];
+
+function formatJournalDate(date) {
+  const d = new Date(date + "T12:00:00");
+  return d.toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+function journalArticleHTML(article) {
+  return `
+    <div class="eyebrow">${article.category} · ${formatJournalDate(article.date)}</div>
+    <h2>${article.title}</h2>
+    <p><strong>${article.excerpt}</strong></p>
+    <p style="color:#c9a45c;font-size:12px;">Время чтения: ${article.read}</p>
+    <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:22px 0;">
+    ${article.paragraphs.map(p => `<p>${p}</p>`).join("")}
+    <div style="border-left:2px solid #c9a45c;padding:15px 18px;margin:25px 0;background:#20201e;">
+      <strong style="color:#c9a45c;">Главный вывод</strong>
+      <p>${article.conclusion}</p>
+    </div>
+    <p style="font-size:12px;color:#a6a39b;">Источник: ${article.source}</p>
   `;
-  $('#modal').classList.add('open');
 }
-function closeModal(){
-  $('#modal').classList.remove('open');
+
+function openJournalArticle(id) {
+  const article = JOURNAL.find(item => item.id === id);
+  if (!article) return;
+  openModal(journalArticleHTML(article));
 }
-$('#modal').addEventListener('click',e=>{
-  if(e.target.id==='modal')closeModal();
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeModal();
-});
 
-const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[char]));
+function renderJournal() {
+  const container = document.getElementById("journalContent");
 
-const normalize=value=>String(value||'')
-  .toLocaleLowerCase('ru')
-  .replaceAll('ё','е');
+  const months = [...new Set(JOURNAL.map(a => a.month))];
+  const weeks = [...new Set(JOURNAL.map(a => a.week))];
+
+  container.className = "";
+  container.innerHTML = `
+    <div class="filters" id="journalMonthFilters">
+      <button class="filter-button active" data-month="all">Все месяцы</button>
+      ${months.map(m => `<button class="filter-button" data-month="${m}">${m}</button>`).join("")}
+    </div>
+
+    <div class="filters" id="journalWeekFilters">
+      <button class="filter-button active" data-week="all">Все недели</button>
+      ${weeks.map(w => `<button class="filter-button" data-week="${w}">${w}</button>`).join("")}
+    </div>
+
+    <div class="grid" id="journalCards"></div>
+  `;
+
+  let selectedMonth = "all";
+  let selectedWeek = "all";
+
+  function updateCards() {
+    const filtered = JOURNAL.filter(a =>
+      (selectedMonth === "all" || a.month === selectedMonth) &&
+      (selectedWeek === "all" || a.week === selectedWeek)
+    ).sort((a,b) => b.date.localeCompare(a.date));
+
+    document.getElementById("journalCards").innerHTML =
+      filtered.length
+      ? filtered.map(a => `
+        <article class="card">
+          <div class="section-kicker">${a.category} · ${formatJournalDate(a.date)}</div>
+          <h3>${a.title}</h3>
+          <div class="gold-line"></div>
+          <p>${a.excerpt}</p>
+          <p style="margin-top:14px;color:#c9a45c;">${a.read} чтения</p>
+          <button class="btn btn-outline" style="margin-top:18px;"
+            onclick="openJournalArticle(${a.id})">ЧИТАТЬ СТАТЬЮ →</button>
+        </article>
+      `).join("")
+      : `<div class="placeholder">В этом архиве пока нет материалов.</div>`;
+  }
+
+  document.querySelectorAll("#journalMonthFilters button").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedMonth = button.dataset.month;
+      document.querySelectorAll("#journalMonthFilters button")
+        .forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      updateCards();
+    });
+  });
+
+  document.querySelectorAll("#journalWeekFilters button").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedWeek = button.dataset.week;
+      document.querySelectorAll("#journalWeekFilters button")
+        .forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      updateCards();
+    });
+  });
+
+  updateCards();
+}
+
+renderJournal();
+
 
 // ==========================================
-// НОВОСТИ — РЕДАКЦИОННЫЕ ЗАГОТОВКИ
-// Перед публикацией заменяйте их проверенными
-// новостями, датами и ссылками на источники.
+// ЧАСТЬ 3. БИЗНЕС-СЛОВАРЬ
 // ==========================================
 
-const newsData=[
- {
-  title:'Как меняется деловая среда Казахстана',
-  category:'Бизнес',
-  date:'Редакционный материал',
-  description:'Какие факторы влияют на развитие компаний и предпринимательскую активность.',
-  image:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800',
-  body:'Деловая среда складывается из множества факторов: доступа к финансированию, спроса, инфраструктуры, регулирования и доступности кадров. При анализе бизнеса важно учитывать не только отдельные показатели, но и общую картину.'
- },
- {
-  title:'Почему важно следить за инфляцией',
-  category:'Экономика',
-  date:'Образовательный материал',
-  description:'Инфляция влияет на покупательную способность, расходы компаний и решения потребителей.',
-  image:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800',
-  body:'Инфляция — это устойчивый рост общего уровня цен. Она влияет на стоимость закупок, зарплаты, сбережения и планирование бизнеса. Для понимания ситуации необходимо смотреть на официальные данные статистики и Национального банка.'
- },
- {
-  title:'Цифровые технологии в предпринимательстве',
-  category:'Технологии',
-  date:'Обзорная статья',
-  description:'Как цифровые инструменты помогают компаниям работать с клиентами и процессами.',
-  image:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800',
-  body:'Цифровые решения могут автоматизировать учёт, продажи, поддержку клиентов и логистику. Но внедрение технологий требует оценки затрат, безопасности данных и реальной пользы для компании.'
- },
- {
-  title:'Финансовая грамотность предпринимателя',
-  category:'Финансы',
-  date:'Образовательный материал',
-  description:'Что нужно понимать о выручке, расходах, прибыли и денежном потоке.',
-  image:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
-  body:'Предпринимателю важно различать выручку и прибыль, следить за обязательствами и планировать денежный поток. Даже прибыльная компания может столкнуться с нехваткой денег, если поступления приходят позже платежей.'
- },
- {
-  title:'Малый бизнес и региональное развитие',
-  category:'Бизнес',
-  date:'Аналитическая тема',
-  description:'Роль малого и среднего предпринимательства в экономике регионов.',
-  image:'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800',
-  body:'Малый бизнес создаёт рабочие места, обеспечивает население товарами и услугами и формирует деловую активность регионов. Для оценки его состояния нужны официальные данные о количестве компаний, занятости и обороте.'
- },
- {
-  title:'Как компании оценивают инвестиционные проекты',
-  category:'Финансы',
-  date:'Образовательный материал',
-  description:'Окупаемость, риски и ожидаемая доходность — основные элементы оценки.',
-  image:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800',
-  body:'Инвестиционный проект оценивают по ожидаемым денежным потокам, сроку окупаемости, рискам и альтернативным возможностям. Прогноз не является гарантией результата.'
- }
+const TERMS = [
+{
+  name:"Актив",
+  category:"Финансы",
+  definition:"Актив — это ресурс, который принадлежит компании или контролируется ею и способен приносить экономическую выгоду в будущем. Активами могут быть деньги на банковском счёте, оборудование, здания, транспорт, товарные запасы, программное обеспечение и дебиторская задолженность.",
+  example:"У магазина есть помещение, кассовое оборудование, товары на складе и деньги на счёте. Всё это может учитываться как активы компании."
+},
+{
+  name:"Амортизация",
+  category:"Финансы",
+  definition:"Амортизация — это постепенное распределение стоимости долгосрочного актива на протяжении срока его полезного использования. Она отражает износ оборудования, транспорта и других основных средств в бухгалтерском учёте.",
+  example:"Компания купила оборудование за 12 миллионов тенге и планирует использовать его несколько лет. Стоимость оборудования будет постепенно учитываться в расходах согласно применяемым правилам учёта."
+},
+{
+  name:"Аудит",
+  category:"Управление",
+  definition:"Аудит — независимая проверка финансовой отчётности, процессов или отдельных направлений деятельности организации. Цель аудита — получить обоснованное представление о достоверности информации и соблюдении установленных требований.",
+  example:"Перед привлечением инвестора компания может заказать аудит финансовой отчётности, чтобы повысить доверие к представленным данным."
+},
+{
+  name:"Баланс",
+  category:"Финансы",
+  definition:"Бухгалтерский баланс — финансовый отчёт, показывающий активы, обязательства и капитал компании на определённую дату. Основной принцип: активы равны сумме обязательств и собственного капитала.",
+  example:"Если у компании активов на 100 миллионов тенге, а обязательств на 40 миллионов, собственный капитал при прочих равных составляет 60 миллионов."
+},
+{
+  name:"Бизнес-модель",
+  category:"Предпринимательство",
+  definition:"Бизнес-модель описывает, каким образом компания создаёт ценность для клиента, предоставляет продукт или услугу и получает доход. Она объясняет, кто покупатель, что именно ему предлагают, через какие каналы продают и за счёт чего формируется прибыль.",
+  example:"Сервис подписки предоставляет доступ к цифровой библиотеке за ежемесячную плату. Его бизнес-модель основана на регулярных платежах пользователей."
+},
+{
+  name:"Бизнес-план",
+  category:"Предпринимательство",
+  definition:"Бизнес-план — документ, в котором описываются идея проекта, рынок, клиенты, конкуренты, операционная модель, финансовые прогнозы, необходимые ресурсы и риски. Он помогает оценить реалистичность проекта и организовать его запуск.",
+  example:"Перед открытием кафе предприниматель рассчитывает аренду, оборудование, закупки, зарплаты, средний чек и предполагаемое количество посетителей."
+},
+{
+  name:"Бренд",
+  category:"Маркетинг",
+  definition:"Бренд — совокупность представлений и ассоциаций, которые возникают у аудитории при взаимодействии с компанией, продуктом или услугой. В него входят репутация, визуальный стиль, ценности, обещания и клиентский опыт.",
+  example:"Покупатель может выбирать определённую марку одежды не только из-за качества ткани, но и из-за доверия к её стилю и репутации."
+},
+{
+  name:"Бюджет",
+  category:"Финансы",
+  definition:"Бюджет — финансовый план, который показывает ожидаемые доходы, расходы и распределение денежных ресурсов за определённый период. Он помогает компании контролировать затраты и планировать деятельность.",
+  example:"Компания заранее выделяет 500 тысяч тенге на рекламу, 1 миллион на аренду и определённую сумму на закупку товара."
+},
+{
+  name:"Валовая прибыль",
+  category:"Финансы",
+  definition:"Валовая прибыль — разница между выручкой и себестоимостью проданных товаров или оказанных услуг. Она показывает, сколько остаётся после покрытия прямых затрат, связанных с производством или приобретением продукции.",
+  example:"Магазин продал товары на 2 миллиона тенге. Их закупочная стоимость составила 1,2 миллиона. Валовая прибыль равна 800 тысяч тенге."
+},
+{
+  name:"Выручка",
+  category:"Финансы",
+  definition:"Выручка — сумма доходов от продажи товаров, выполнения работ или оказания услуг за определённый период до вычета расходов. Выручка не равна чистой прибыли, потому что из неё ещё необходимо покрыть затраты.",
+  example:"Если магазин продал за месяц 300 товаров по 10 тысяч тенге, его выручка от этих продаж составит 3 миллиона тенге."
+},
+{
+  name:"Дебиторская задолженность",
+  category:"Финансы",
+  definition:"Дебиторская задолженность — деньги, которые должны компании её клиенты, покупатели или другие контрагенты. Она возникает, например, когда товар уже поставлен, а оплата поступит позже.",
+  example:"Компания поставила партнёру оборудование на 5 миллионов тенге с отсрочкой платежа. До получения денег эта сумма является дебиторской задолженностью."
+},
+{
+  name:"Денежный поток",
+  category:"Финансы",
+  definition:"Денежный поток — движение денежных средств в компанию и из неё за определённый период. Он позволяет понять, откуда поступают деньги, на что они расходуются и достаточно ли средств для текущей деятельности.",
+  example:"Клиенты перечислили компании 4 миллиона тенге, а расходы и платежи поставщикам составили 3 миллиона. Положительный денежный поток за этот период равен 1 миллиону."
+},
+{
+  name:"Дефицит",
+  category:"Экономика",
+  definition:"Дефицит возникает, когда имеющегося количества товара, ресурса или денежных средств недостаточно для удовлетворения потребности. В экономике дефицит часто связан с превышением спроса над предложением.",
+  example:"Если покупатели хотят приобрести 10 тысяч единиц товара, а производители выпускают только 6 тысяч, на рынке может возникнуть дефицит."
+},
+{
+  name:"Дефляция",
+  category:"Экономика",
+  definition:"Дефляция — устойчивое снижение общего уровня цен на товары и услуги в экономике. Она отличается от снижения цены на один отдельный товар. Длительная дефляция может сопровождаться сокращением потребительских расходов и инвестиционной активности.",
+  example:"Если цены в разных секторах экономики в течение продолжительного периода в среднем снижаются, это может свидетельствовать о дефляции."
+},
+{
+  name:"Девальвация",
+  category:"Экономика",
+  definition:"Девальвация — снижение стоимости национальной валюты по отношению к другим валютам в рамках соответствующего валютного режима. Для бизнеса она может влиять на стоимость импорта, экспортную выручку и цены.",
+  example:"Если компания закупает оборудование за доллары, ослабление тенге может увеличить стоимость закупки в национальной валюте."
+},
+{
+  name:"Диверсификация",
+  category:"Управление",
+  definition:"Диверсификация — распределение деятельности, инвестиций или источников дохода между разными направлениями. Её цель — снизить зависимость от одного продукта, клиента, рынка или источника финансирования.",
+  example:"Компания, которая раньше продавала только бытовую технику, начинает развивать сервисное обслуживание и продажу аксессуаров."
+},
+{
+  name:"Дивиденды",
+  category:"Финансы",
+  definition:"Дивиденды — часть прибыли компании, которая распределяется между её акционерами в соответствии с корпоративными решениями и применимыми правилами. Выплата дивидендов не является автоматической обязанностью любой компании в любой период.",
+  example:"Акционерное общество принимает решение распределить часть прибыли между владельцами акций."
+},
+{
+  name:"Инвестиции",
+  category:"Финансы",
+  definition:"Инвестиции — вложение денежных средств или других ресурсов с целью получения будущей экономической выгоды. Инвестиции могут направляться в бизнес, оборудование, недвижимость, ценные бумаги, технологии или развитие человеческого капитала.",
+  example:"Предприниматель вкладывает деньги в новое оборудование, чтобы увеличить производительность и выпуск продукции."
+},
+{
+  name:"Инвестор",
+  category:"Финансы",
+  definition:"Инвестор — человек или организация, которые вкладывают капитал в проект, компанию или финансовые инструменты, рассчитывая на доход или рост стоимости вложений. При этом инвестор принимает на себя определённые риски.",
+  example:"Инвестиционный фонд приобретает долю в технологической компании, рассчитывая на её дальнейшее развитие."
+},
+{
+  name:"Инфляция",
+  category:"Экономика",
+  definition:"Инфляция — устойчивый рост общего уровня цен на товары и услуги. При инфляции на одну и ту же сумму денег со временем можно купить меньше товаров и услуг, если доходы не растут сопоставимыми темпами.",
+  example:"Если стоимость стандартной потребительской корзины увеличивается, это отражается на покупательной способности населения."
+},
+{
+  name:"Капитал",
+  category:"Финансы",
+  definition:"Капитал — финансовые и материальные ресурсы, используемые для создания и развития бизнеса. В зависимости от контекста говорят о собственном капитале, заёмном капитале, человеческом капитале и инвестиционном капитале.",
+  example:"Основатель вкладывает собственные средства в запуск производства, а позднее привлекает банковское финансирование."
+},
+{
+  name:"Кассовый разрыв",
+  category:"Финансы",
+  definition:"Кассовый разрыв — временная нехватка денежных средств для оплаты обязательств, даже если компания в целом может быть прибыльной. Обычно он возникает из-за несовпадения сроков поступлений и платежей.",
+  example:"Покупатель оплатит заказ через месяц, но поставщику нужно заплатить уже сегодня. Компания может столкнуться с кассовым разрывом."
+},
+{
+  name:"Конкуренция",
+  category:"Экономика",
+  definition:"Конкуренция — соперничество между компаниями за покупателей, ресурсы, рыночную долю и другие преимущества. Она стимулирует предприятия улучшать качество, снижать издержки и развивать продукты.",
+  example:"Несколько служб доставки борются за клиентов с помощью скорости, стоимости, удобства приложения и качества сервиса."
+},
+{
+  name:"Ликвидность",
+  category:"Финансы",
+  definition:"Ликвидность — способность актива быстро превращаться в деньги без существенной потери стоимости. Также термин используют для оценки способности компании своевременно выполнять краткосрочные обязательства.",
+  example:"Деньги на банковском счёте обладают высокой ликвидностью, а специализированное оборудование может потребовать значительного времени для продажи."
+},
+{
+  name:"Маржа",
+  category:"Финансы",
+  definition:"Маржа в торговле часто означает разницу между продажной ценой и себестоимостью товара. В финансовой аналитике также используют маржинальность — отношение определённого вида прибыли к выручке. Точное значение зависит от контекста.",
+  example:"Товар продаётся за 20 тысяч тенге, а его закупочная стоимость составляет 12 тысяч. Разница — 8 тысяч тенге, или торговая маржа в денежном выражении."
+},
+{
+  name:"Наценка",
+  category:"Финансы",
+  definition:"Наценка — сумма или процент, который добавляют к себестоимости товара при формировании продажной цены. Наценка рассчитывается относительно себестоимости, поэтому её не следует путать с маржинальностью, которая обычно считается относительно выручки.",
+  example:"Товар закуплен за 10 тысяч тенге и продаётся за 15 тысяч. Наценка составляет 5 тысяч тенге, или 50% от закупочной цены."
+},
+{
+  name:"Маркетинг",
+  category:"Маркетинг",
+  definition:"Маркетинг — деятельность по изучению потребностей рынка, созданию ценностного предложения, продвижению и организации обмена между компанией и клиентами. Он включает исследование аудитории, позиционирование, ценообразование, рекламу и анализ результатов.",
+  example:"Компания изучает покупателей, определяет подходящую цену, создаёт рекламную кампанию и оценивает, сколько продаж она принесла."
+},
+{
+  name:"Менеджмент",
+  category:"Управление",
+  definition:"Менеджмент — система управления организацией, включающая планирование, организацию работы, распределение ресурсов, руководство сотрудниками и контроль результатов.",
+  example:"Руководитель отдела продаж определяет цели команды, распределяет задачи, анализирует показатели и помогает сотрудникам достигать плановых результатов."
+},
+{
+  name:"Монополия",
+  category:"Экономика",
+  definition:"Монополия — структура рынка, при которой один продавец занимает доминирующее положение и сталкивается с ограниченной конкуренцией. Монопольная власть может влиять на цены и условия доступа к рынку.",
+  example:"Если в определённой сфере существует только один поставщик услуги и у клиентов практически нет альтернатив, рынок может иметь признаки монополии."
+},
+{
+  name:"Операционные расходы",
+  category:"Финансы",
+  definition:"Операционные расходы — затраты, связанные с повседневной деятельностью компании. К ним могут относиться аренда, зарплаты административного персонала, коммунальные услуги, обслуживание оборудования и текущие расходы на управление.",
+  example:"Магазин ежемесячно оплачивает аренду, интернет, зарплаты продавцов и коммунальные услуги."
+},
+{
+  name:"Прибыль",
+  category:"Финансы",
+  definition:"Прибыль — положительная разница между доходами и расходами компании за определённый период. В зависимости от этапа расчёта различают валовую, операционную прибыль, прибыль до налогообложения и чистую прибыль.",
+  example:"Если доходы компании за период превышают все учитываемые расходы, разница формирует прибыль."
+},
+{
+  name:"Рентабельность",
+  category:"Финансы",
+  definition:"Рентабельность — относительный показатель эффективности, который сопоставляет прибыль с выручкой, активами, капиталом или затратами. Она помогает сравнивать результаты компаний разного масштаба.",
+  example:"Если чистая прибыль компании составляет 1 миллион тенге при выручке 10 миллионов, рентабельность продаж по чистой прибыли равна 10%."
+},
+{
+  name:"Себестоимость",
+  category:"Финансы",
+  definition:"Себестоимость — денежная оценка затрат, связанных с производством товара, выполнением работы или оказанием услуги. В неё включают соответствующие прямые и, в зависимости от методики, распределённые производственные расходы.",
+  example:"В себестоимость изделия могут входить материалы, производственная зарплата и часть расходов на работу оборудования."
+},
+{
+  name:"Точка безубыточности",
+  category:"Финансы",
+  definition:"Точка безубыточности — объём продаж, при котором выручка равна сумме постоянных и переменных затрат. При достижении этой точки компания не получает ни прибыли, ни убытка от рассматриваемой деятельности.",
+  example:"Если кафе должно покрыть 2 миллиона тенге постоянных расходов и переменные затраты на блюда, можно рассчитать, сколько заказов нужно выполнить для выхода в ноль."
+},
+{
+  name:"Франчайзинг",
+  category:"Предпринимательство",
+  definition:"Франчайзинг — модель сотрудничества, при которой правообладатель предоставляет партнёру право использовать бренд, бизнес-модель, технологии и стандарты работы на согласованных условиях.",
+  example:"Предприниматель открывает ресторан под известным брендом и соблюдает требования франчайзера к меню, интерьеру и обслуживанию."
+},
+{
+  name:"Стартап",
+  category:"Предпринимательство",
+  definition:"Стартап — молодой проект, который ищет повторяемую и масштабируемую бизнес-модель. Часто он связан с новым продуктом, технологией или способом решения существующей проблемы.",
+  example:"Команда создаёт цифровую платформу для малого бизнеса, проверяет спрос и постепенно развивает продукт."
+},
+{
+  name:"Масштабирование",
+  category:"Предпринимательство",
+  definition:"Масштабирование — увеличение объёма деятельности компании с сохранением управляемости и экономической эффективности. Оно может включать выход в новые регионы, увеличение производства или расширение клиентской базы.",
+  example:"Магазин, успешно работающий в одном городе, открывает филиалы в других регионах после проверки финансовой модели."
+},
+{
+  name:"Спрос",
+  category:"Экономика",
+  definition:"Спрос — количество товаров или услуг, которое покупатели готовы и способны приобрести по определённой цене за конкретный период. На спрос влияют доходы, предпочтения, цены заменителей и ожидания потребителей.",
+  example:"Перед началом учебного года спрос на школьные принадлежности обычно может увеличиваться."
+},
+{
+  name:"Предложение",
+  category:"Экономика",
+  definition:"Предложение — количество товара или услуги, которое производители готовы продать по определённой цене за определённый период. На предложение влияют издержки производства, технологии, налоги и число поставщиков.",
+  example:"Если производство становится дешевле благодаря новой технологии, компания может увеличить объём предлагаемой продукции."
+},
+{
+  name:"ВВП",
+  category:"Экономика",
+  definition:"Валовой внутренний продукт — показатель стоимости конечных товаров и услуг, произведённых на территории страны за определённый период. Он используется для оценки размера экономики и динамики её развития.",
+  example:"Когда говорят о росте ВВП Казахстана, обычно имеют в виду увеличение общего объёма произведённой в стране конечной продукции и услуг в сопоставимых ценах."
+},
+{
+  name:"Экспорт",
+  category:"Экономика",
+  definition:"Экспорт — продажа товаров и услуг покупателям за пределами страны. Экспорт приносит компаниям доход от внешних рынков и может поддерживать развитие национального производства.",
+  example:"Казахстанская компания продаёт зерно иностранному покупателю. Такая поставка является экспортом."
+},
+{
+  name:"Импорт",
+  category:"Экономика",
+  definition:"Импорт — ввоз товаров и услуг из других стран для использования или продажи внутри национальной экономики. Импорт позволяет получать продукцию, которую не производят внутри страны или производят в недостаточном объёме.",
+  example:"Казахстанская компания закупает промышленное оборудование у иностранного производителя."
+},
+{
+  name:"Логистика",
+  category:"Управление",
+  definition:"Логистика — планирование и управление перемещением, хранением и распределением товаров, материалов и информации. Эффективная логистика помогает снижать затраты и соблюдать сроки поставок.",
+  example:"Интернет-магазин организует доставку товара от поставщика на склад, а затем покупателю."
+},
+{
+  name:"CRM",
+  category:"Технологии",
+  definition:"CRM — система управления взаимоотношениями с клиентами. Она помогает хранить информацию о покупателях, вести историю обращений, контролировать сделки и планировать работу отдела продаж.",
+  example:"Менеджер открывает CRM и видит, когда клиент обращался, какой товар его интересовал и на каком этапе находится сделка."
+},
+{
+  name:"ERP",
+  category:"Технологии",
+  definition:"ERP — корпоративная система планирования ресурсов предприятия. Она объединяет информацию о финансах, закупках, запасах, производстве и других процессах в единой цифровой среде.",
+  example:"Руководитель компании может видеть остатки на складах, закупки и финансовые показатели через единую систему."
+},
+{
+  name:"SaaS",
+  category:"Технологии",
+  definition:"SaaS — модель предоставления программного обеспечения как услуги. Пользователь получает доступ к программе через интернет, обычно по подписке, без необходимости самостоятельно устанавливать и обслуживать всю инфраструктуру.",
+  example:"Компания использует облачную бухгалтерскую платформу и платит ежемесячную подписку за доступ к сервису."
+},
+{
+  name:"Интеллектуальная собственность",
+  category:"Право",
+  definition:"Интеллектуальная собственность — охраняемые законом результаты интеллектуальной деятельности и средства индивидуализации. К ним относятся произведения, изобретения, товарные знаки и другие объекты, для которых предусмотрена правовая охрана.",
+  example:"Разработчик может владеть правами на созданное программное обеспечение, а компания — зарегистрированным товарным знаком."
+},
+{
+  name:"Товарный знак",
+  category:"Право",
+  definition:"Товарный знак — обозначение, которое позволяет отличать товары или услуги одного лица от товаров или услуг других лиц. Это может быть название, изображение, комбинация элементов или иной охраняемый знак.",
+  example:"Компания регистрирует название и логотип, чтобы защищать обозначение своего бренда в установленных законом пределах."
+},
+{
+  name:"Налог",
+  category:"Экономика",
+  definition:"Налог — обязательный платёж, установленный законодательством и взимаемый государством с физических и юридических лиц. Налоги формируют доходы бюджета и используются для финансирования государственных функций.",
+  example:"Компания рассчитывает и уплачивает предусмотренные законодательством налоги в зависимости от своего статуса и деятельности."
+},
+{
+  name:"KPI",
+  category:"Управление",
+  definition:"KPI — ключевой показатель эффективности, который помогает оценивать достижение целей сотрудника, подразделения или организации. Хороший KPI должен быть понятным, измеримым и связанным с реальным результатом.",
+  example:"Для отдела продаж KPI может включать количество заключённых сделок, выручку и долю повторных покупок."
+},
+{
+  name:"SWOT-анализ",
+  category:"Управление",
+  definition:"SWOT-анализ — метод стратегической оценки сильных и слабых сторон организации, а также возможностей и угроз внешней среды. Он помогает структурировать информацию перед принятием управленческих решений.",
+  example:"Кафе может считать удачное расположение своей сильной стороной, высокую аренду — слабой, рост района — возможностью, а появление конкурента — угрозой."
+},
+{
+  name:"Целевая аудитория",
+  category:"Маркетинг",
+  definition:"Целевая аудитория — группа людей или организаций, для которых предназначен продукт или услуга. Её определяют по потребностям, поведению, географии и другим значимым характеристикам.",
+  example:"Онлайн-курс по предпринимательству может быть ориентирован на начинающих владельцев малого бизнеса."
+},
+{
+  name:"Конверсия",
+  category:"Маркетинг",
+  definition:"Конверсия — доля пользователей или потенциальных клиентов, которые выполнили нужное действие: покупку, регистрацию, заявку или подписку. Она помогает оценивать эффективность сайта, рекламы и продаж.",
+  example:"На сайт пришли 1 000 человек, а покупку совершили 50. Конверсия в покупку составила 5%."
+},
+{
+  name:"CAC",
+  category:"Маркетинг",
+  definition:"CAC — стоимость привлечения одного нового клиента. Обычно показатель рассчитывают как затраты на привлечение клиентов, разделённые на количество новых клиентов за тот же период. Важно правильно определить, какие расходы включаются в расчёт.",
+  example:"Компания потратила 200 тысяч тенге на рекламу и получила 40 новых клиентов. Упрощённый CAC равен 5 тысячам тенге."
+},
+{
+  name:"LTV",
+  category:"Маркетинг",
+  definition:"LTV — оценка общей ценности клиента для компании за весь период взаимодействия. В зависимости от модели бизнеса показатель может рассчитываться по выручке или по прибыли, которую приносит клиент.",
+  example:"Покупатель регулярно заказывает товары в течение года. Компания оценивает его долгосрочную ценность, чтобы понять, сколько разумно тратить на привлечение и обслуживание."
+},
+{
+  name:"Облигация",
+  category:"Финансы",
+  definition:"Облигация — долговая ценная бумага. Эмитент привлекает деньги инвесторов и принимает обязательства выплачивать доход и возвращать основную сумму в соответствии с условиями выпуска.",
+  example:"Компания выпускает облигации для привлечения капитала на развитие производства. Покупатель облигации становится кредитором эмитента."
+},
+{
+  name:"Акционер",
+  category:"Финансы",
+  definition:"Акционер — лицо или организация, владеющие акциями акционерного общества. Объём прав акционера зависит от вида акций, законодательства и корпоративных документов.",
+  example:"Инвестор приобретает акции компании и становится одним из её акционеров."
+},
+{
+  name:"IPO",
+  category:"Финансы",
+  definition:"IPO — первичное публичное размещение акций компании на фондовом рынке. В ходе такого процесса компания впервые предлагает акции широкому кругу инвесторов в рамках публичного размещения.",
+  example:"Компания выходит на биржу и предлагает инвесторам приобрести её акции, чтобы привлечь капитал и получить публичную рыночную оценку."
+},
+{
+  name:"Фондовая биржа",
+  category:"Финансы",
+  definition:"Фондовая биржа — организованная площадка, на которой обращаются ценные бумаги и другие финансовые инструменты по установленным правилам. Биржа обеспечивает инфраструктуру для торговли и раскрытия информации.",
+  example:"Инвестор через брокера приобретает акции компании, торгуемые на фондовой бирже."
+},
+{
+  name:"Дефолт",
+  category:"Финансы",
+  definition:"Дефолт — неисполнение должником обязательств по выплате долга или процентов в соответствии с установленными условиями. Он может привести к финансовым потерям кредиторов и ухудшению доступа к финансированию.",
+  example:"Компания не выплачивает купонный доход по облигациям в установленный срок и допускает дефолтное событие согласно условиям выпуска."
+},
+{
+  name:"Платёжеспособность",
+  category:"Финансы",
+  definition:"Платёжеспособность — способность организации своевременно и в полном объёме выполнять финансовые обязательства. Она зависит от денежных потоков, активов, долговой нагрузки и доступности финансирования.",
+  example:"Перед выдачей кредита банк оценивает доходы компании, её обязательства и способность возвращать заёмные средства."
+},
+{
+  name:"Поставщик",
+  category:"Управление",
+  definition:"Поставщик — компания или предприниматель, которые предоставляют организации товары, сырьё, материалы или услуги. Надёжность поставщика влияет на себестоимость, качество и сроки работы бизнеса.",
+  example:"Производитель мебели закупает древесину и фурнитуру у нескольких поставщиков."
+},
+{
+  name:"Оборачиваемость запасов",
+  category:"Финансы",
+  definition:"Оборачиваемость запасов — показатель того, насколько быстро компания продаёт и обновляет товарные запасы за определённый период. Он помогает оценивать эффективность управления складом.",
+  example:"Если магазин регулярно продаёт закупленные товары и быстро пополняет склад, оборачиваемость запасов может быть высокой."
+},
+{
+  name:"Постоянные затраты",
+  category:"Финансы",
+  definition:"Постоянные затраты — расходы, которые в определённом диапазоне деятельности не меняются напрямую вслед за количеством произведённой или проданной продукции.",
+  example:"Арендная плата за помещение обычно остаётся одинаковой в течение месяца независимо от того, сколько товаров продал магазин."
+},
+{
+  name:"Переменные затраты",
+  category:"Финансы",
+  definition:"Переменные затраты — расходы, которые изменяются в зависимости от объёма производства или продаж. Их общая сумма обычно растёт при увеличении выпуска продукции.",
+  example:"Пекарня расходует больше муки и упаковки, когда производит больше хлеба."
+},
+{
+  name:"Маржинальный доход",
+  category:"Финансы",
+  definition:"Маржинальный доход — разница между выручкой и переменными затратами. Он показывает сумму, которая остаётся для покрытия постоянных затрат и формирования прибыли.",
+  example:"Продажи принесли 1 миллион тенге, а переменные затраты составили 600 тысяч. Маржинальный доход равен 400 тысячам тенге."
+},
+{
+  name:"Срок окупаемости",
+  category:"Финансы",
+  definition:"Срок окупаемости — период, за который первоначальные вложения возвращаются за счёт денежных поступлений или экономии от проекта. Простой срок окупаемости не учитывает все временные и финансовые риски.",
+  example:"Если оборудование стоило 6 миллионов тенге и приносит дополнительный чистый денежный поток 1 миллион тенге в год, простой срок окупаемости составляет около шести лет."
+},
+{
+  name:"Нетворкинг",
+  category:"Предпринимательство",
+  definition:"Нетворкинг — построение и поддержание профессиональных контактов, которые помогают обмениваться знаниями, находить партнёров, клиентов и возможности для сотрудничества.",
+  example:"Предприниматель посещает отраслевую конференцию, знакомится с производителями и находит потенциального поставщика."
+},
+{
+  name:"Ценностное предложение",
+  category:"Маркетинг",
+  definition:"Ценностное предложение объясняет, какую конкретную пользу продукт даёт клиенту, какую проблему решает и чем отличается от альтернатив. Оно должно быть понятным и подтверждаться реальными характеристиками продукта.",
+  example:"Сервис доставки предлагает предпринимателям возможность отправлять заказы по городу с отслеживанием и единым оформлением заявок."
+},
+{
+  name:"Сегментация рынка",
+  category:"Маркетинг",
+  definition:"Сегментация рынка — разделение покупателей на группы с похожими потребностями, поведением или характеристиками. Она помогает создавать более подходящие предложения для разных категорий клиентов.",
+  example:"Банк может отдельно разрабатывать продукты для студентов, семей, малого бизнеса и крупных компаний."
+},
+{
+  name:"Кредитный рейтинг",
+  category:"Финансы",
+  definition:"Кредитный рейтинг — оценка кредитоспособности заёмщика или долгового инструмента по определённой методологии. Он помогает инвесторам и кредиторам оценивать вероятность своевременного исполнения обязательств.",
+  example:"Инвестор изучает кредитный рейтинг компании перед покупкой её облигаций."
+},
+{
+  name:"ESG",
+  category:"Управление",
+  definition:"ESG — подход к оценке экологических, социальных и управленческих факторов деятельности компании. Он охватывает влияние бизнеса на окружающую среду, отношения с сотрудниками и обществом, а также качество корпоративного управления.",
+  example:"Компания оценивает энергопотребление, безопасность труда и прозрачность управленческих процедур."
+},
+{
+  name:"Корпоративное управление",
+  category:"Управление",
+  definition:"Корпоративное управление — система отношений, правил и процедур, с помощью которых компания управляется и контролируется. Она определяет распределение полномочий между акционерами, советом директоров и исполнительным руководством.",
+  example:"Совет директоров рассматривает стратегию компании и контролирует работу исполнительного органа."
+},
+{
+  name:"Риск",
+  category:"Управление",
+  definition:"Риск — вероятность наступления события, которое может повлиять на достижение целей компании. Риски бывают финансовыми, операционными, рыночными, правовыми, технологическими и репутационными.",
+  example:"Зависимость магазина от одного поставщика создаёт риск перебоев в поставках."
+},
+{
+  name:"Страхование",
+  category:"Финансы",
+  definition:"Страхование — механизм финансовой защиты от определённых рисков. Страхователь уплачивает страховую премию, а страховщик принимает обязательства по выплатам при наступлении предусмотренного договором события.",
+  example:"Компания страхует склад от определённых видов имущественного ущерба, чтобы снизить возможные финансовые потери."
+},
+{
+  name:"Социальное предпринимательство",
+  category:"Предпринимательство",
+  definition:"Социальное предпринимательство — предпринимательская деятельность, в которой решение социальной проблемы является важной частью цели и бизнес-модели. Такая организация может получать доход от продажи товаров или услуг и направлять деятельность на общественно значимый результат.",
+  example:"Компания организует производство товаров с трудоустройством людей, которым сложнее получить работу на обычном рынке труда."
+}
 ];
 
-function renderNews(){
- const query=normalize($('#newsSearch').value);
- const category=$('#newsCategory').value;
- const found=newsData.filter(item=>
-  (!category||item.category===category)&&
-  (!query||normalize(Object.values(item).join(' ')).includes(query))
- );
- $('#newsCount').textContent=`Материалов: ${found.length}`;
- $('#newsGrid').innerHTML=found.map((item,index)=>`
-  <article class="card">
-   <img class="card-image" src="${item.image}" alt="">
-   <div class="card-body">
-    <span class="tag">${escapeHTML(item.category)}</span>
-    <h3>${escapeHTML(item.title)}</h3>
-    <p>${escapeHTML(item.description)}</p>
-    <small class="muted">${escapeHTML(item.date)}</small>
-    <span class="more" onclick="openNews(${newsData.indexOf(item)})">Читать →</span>
-   </div>
-  </article>
- `).join('')||'<div class="empty">Материалы не найдены.</div>';
+function renderDictionary() {
+  const root = document.getElementById("dictionaryContent");
+  if (!root) return;
+
+  const categories = ["Все категории", ...new Set(TERMS.map(t => t.category))];
+
+  root.className = "";
+  root.innerHTML = `
+    <input id="termSearch" class="search-box"
+      type="search" placeholder="Найти термин или объяснение...">
+
+    <div class="filters" id="termFilters">
+      ${categories.map((c,i) => `
+        <button class="filter-button ${i === 0 ? "active" : ""}"
+          data-category="${c}">${c}</button>
+      `).join("")}
+    </div>
+
+    <div style="color:#a6a39b;font-size:12px;margin-bottom:18px;">
+      Терминов в словаре: <strong style="color:#c9a45c;">${TERMS.length}</strong>
+    </div>
+
+    <div class="grid" id="termCards"></div>
+  `;
+
+  let selectedCategory = "Все категории";
+  let searchText = "";
+
+  function updateTerms() {
+    const filtered = TERMS.filter(t => {
+      const matchesCategory =
+        selectedCategory === "Все категории" ||
+        t.category === selectedCategory;
+
+      const query = searchText.toLowerCase();
+
+      const matchesSearch =
+        t.name.toLowerCase().includes(query) ||
+        t.definition.toLowerCase().includes(query) ||
+        t.example.toLowerCase().includes(query);
+
+      return matchesCategory && matchesSearch;
+    });
+
+    document.getElementById("termCards").innerHTML =
+      filtered.length
+      ? filtered.map((t,i) => `
+        <article class="card">
+          <div class="section-kicker">${t.category}</div>
+          <h3>${t.name}</h3>
+          <div class="gold-line"></div>
+          <p>${t.definition}</p>
+          <button class="btn btn-outline"
+            style="margin-top:18px;"
+            onclick="openTerm('${t.name.replace(/'/g,"\\'")}')">
+            ПОДРОБНЕЕ →
+          </button>
+        </article>
+      `).join("")
+      : `<div class="placeholder">По вашему запросу ничего не найдено.</div>`;
+  }
+
+  document.getElementById("termSearch").addEventListener("input", e => {
+    searchText = e.target.value.trim();
+    updateTerms();
+  });
+
+  document.querySelectorAll("#termFilters button").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.category;
+
+      document.querySelectorAll("#termFilters button")
+        .forEach(b => b.classList.remove("active"));
+
+      button.classList.add("active");
+      updateTerms();
+    });
+  });
+
+  updateTerms();
 }
 
-function openNews(index){
- const item=newsData[index];
- openModal(item.title,`
-  <p class="tag">${escapeHTML(item.category)}</p>
-  <p class="muted">${escapeHTML(item.date)}</p>
-  <p>${escapeHTML(item.description)}</p>
-  <p>${escapeHTML(item.body)}</p>
-  <div class="notice">Редакционная заготовка. Для публикации новости добавьте дату, подтверждающие факты и ссылку на первоисточник.</div>
- `);
-}
-$('#newsSearch').addEventListener('input',renderNews);
-$('#newsCategory').addEventListener('change',renderNews);
-renderNews();
+function openTerm(name) {
+  const term = TERMS.find(t => t.name === name);
+  if (!term) return;
 
-$('#homeNews').innerHTML=newsData.slice(0,3).map((item,index)=>`
- <article class="card">
-  <img class="card-image" src="${item.image}" alt="">
-  <div class="card-body">
-   <span class="tag">${escapeHTML(item.category)}</span>
-   <h3>${escapeHTML(item.title)}</h3>
-   <p>${escapeHTML(item.description)}</p>
-   <span class="more" onclick="openNews(${index})">Подробнее →</span>
-  </div>
- </article>
-`).join('');
-
-// ==========================================
-// ЖУРНАЛ — МАТЕРИАЛЫ ВЫПУСКОВ
-// ==========================================
-
-const articles={
- issue1:{
-  title:'Экономика Казахстана: новые возможности',
-  category:'Специальный выпуск',
-  text:[
-   ['Введение','Экономика страны развивается под влиянием внутреннего спроса, инвестиций, внешней торговли, производительности и технологических изменений. Чтобы понимать её состояние, важно рассматривать несколько показателей одновременно.'],
-   ['Предпринимательство','Компании принимают решения о расширении, найме сотрудников и запуске новых продуктов, оценивая спрос, расходы и доступность финансирования.'],
-   ['На что смотреть','При подготовке экономического обзора полезно изучать данные Бюро национальной статистики, Национального банка и государственных органов.'],
-   ['Вывод','Устойчивое развитие бизнеса требует качественной информации, планирования и оценки рисков.']
-  ]
- },
- issue2:{
-  title:'Предпринимательство нового поколения',
-  category:'Бизнес',
-  text:[
-   ['Новая деловая культура','Современный предприниматель должен понимать потребности клиента, контролировать экономику продукта и постоянно проверять свои предположения.'],
-   ['Команда','Сильная команда объединяет разные компетенции: продажи, финансы, управление, технологии и работу с клиентами.'],
-   ['Рост','Масштабирование требует не только увеличения продаж, но и устойчивых процессов, контроля качества и финансового планирования.']
-  ]
- },
- issue3:{
-  title:'Цифровая экономика',
-  category:'Технологии',
-  text:[
-   ['Технологии и бизнес','Цифровые инструменты меняют способы взаимодействия компаний с покупателями, поставщиками и сотрудниками.'],
-   ['Автоматизация','Автоматизация может сокращать повторяющиеся операции, но её эффективность зависит от правильного выбора процессов.'],
-   ['Ответственное внедрение','Компаниям необходимо учитывать защиту персональных данных, кибербезопасность и человеческий фактор.']
-  ]
- },
- analysis1:{
-  title:'Как устроен финансовый рынок',
-  category:'Финансы',
-  text:[
-   ['Что такое финансовый рынок','Это система, в которой участники привлекают и размещают капитал с помощью различных финансовых инструментов.'],
-   ['Участники','На рынке работают банки, компании, инвесторы, брокеры, биржи и регулирующие организации.'],
-   ['Риски','Стоимость финансовых инструментов может меняться. Доходность не гарантирована, а решение о вложениях требует оценки рисков.']
-  ]
- },
- analysis2:{
-  title:'Что такое инфляция',
-  category:'Экономика',
-  text:[
-   ['Определение','Инфляция — устойчивый рост общего уровня цен на товары и услуги.'],
-   ['Причины','На цены могут влиять спрос, стоимость производства, курс валют, логистика и другие факторы.'],
-   ['Как измеряют','Для оценки инфляции используют индекс потребительских цен и другие статистические показатели.']
-  ]
- },
- analysis3:{
-  title:'Из чего складывается прибыль компании',
-  category:'Предпринимательство',
-  text:[
-   ['Выручка','Выручка — общая сумма продаж за определённый период до вычета расходов.'],
-   ['Расходы','Компания учитывает себестоимость, зарплаты, аренду, логистику, налоги и другие затраты.'],
-   ['Прибыль','Прибыль — разница между доходами и расходами с учётом соответствующих правил расчёта.']
-  ]
- }
-};
-
-function openArticle(id){
- const article=articles[id];
- if(!article)return;
- const body=article.text.map(section=>`
-  <h3>${escapeHTML(section[0])}</h3>
-  <p>${escapeHTML(section[1])}</p>
- `).join('');
- openModal(article.title,`
-  <div class="tag">${escapeHTML(article.category)}</div>
-  <div class="article-text">${body}</div>
-  <div class="notice">Образовательный материал. Для статистических утверждений и актуальных данных редакция должна указывать дату и первоисточник.</div>
- `);
+  openModal(`
+    <div class="eyebrow">${term.category} · Бизнес-словарь</div>
+    <h2>${term.name}</h2>
+    <p>${term.definition}</p>
+    <div style="border-left:2px solid #c9a45c;padding:16px 18px;background:#20201e;margin-top:25px;">
+      <strong style="color:#c9a45c;">Пример из практики</strong>
+      <p>${term.example}</p>
+    </div>
+  `);
 }
 
+renderDictionary();
+
+
 // ==========================================
-// БИЗНЕС-СЛОВАРЬ
+// ЧАСТЬ 4. ПРЕДПРИНИМАТЕЛИ КАЗАХСТАНА
 // ==========================================
 
-const terms=[
-['Актив','Финансы','То, чем владеет человек или компания и что имеет экономическую ценность.','У магазина есть помещение, товар и деньги на счёте.'],
-['Амортизация','Бухгалтерия','Постепенное отражение стоимости износа долгосрочного имущества.','Стоимость оборудования учитывают постепенно.'],
-['Аудит','Бухгалтерия','Независимая проверка финансовой отчётности и учёта.','Аудитор проверяет финансовые документы.'],
-['Бизнес-модель','Предпринимательство','Описание того, как компания создаёт ценность и получает доход.','Сервис доставки получает плату за услуги.'],
-['Бизнес-план','Предпринимательство','План целей, рынка, расходов, доходов и действий компании.','Перед открытием кафе оценивают расходы и спрос.'],
-['Бренд','Маркетинг','Образ и репутация компании или продукта.','Покупатель узнаёт знакомую марку.'],
-['Бюджет','Финансы','План доходов и расходов на определённый период.','Компания распределяет деньги по направлениям.'],
-['Валовая прибыль','Финансы','Выручка за вычетом себестоимости проданных товаров и услуг.','Продали товар за 10 000, закупили за 6 000 — разница 4 000.'],
-['Валюта','Экономика','Денежная единица страны.','Тенге — национальная валюта Казахстана.'],
-['Валютный курс','Экономика','Цена одной валюты, выраженная в другой валюте.','Сколько тенге требуется за один доллар.'],
-['Венчурный капитал','Инвестиции','Вложения в молодые компании с высоким потенциалом и риском.','Инвестор финансирует стартап в обмен на долю.'],
-['Выручка','Финансы','Общая сумма денег от продаж до вычета расходов.','Кафе продало блюд на 300 000 тенге.'],
-['Дебиторская задолженность','Бухгалтерия','Деньги, которые покупатели или партнёры должны компании.','Покупатель получил товар, но ещё не оплатил его.'],
-['Девальвация','Экономика','Снижение стоимости национальной валюты относительно других валют.','За иностранную валюту требуется больше тенге.'],
-['Дефицит','Экономика','Нехватка товара или ресурса относительно потребности.','Спрос на товар превышает доступное предложение.'],
-['Дефляция','Экономика','Общее снижение уровня цен.','Это не просто скидка на отдельный товар.'],
-['Диверсификация','Инвестиции','Распределение вложений между разными активами или направлениями.','Инвестор не вкладывает все деньги в одну компанию.'],
-['Дивиденды','Инвестиции','Часть прибыли, которую компания может распределить акционерам.','Акционер получает часть объявленных дивидендов.'],
-['Доход','Финансы','Деньги или экономическая выгода, полученные человеком или организацией.','Зарплата является примером дохода.'],
-['Денежный поток','Финансы','Движение денег в компанию и из неё.','Компания получает оплату и платит за аренду.'],
-['Импорт','Международная торговля','Ввоз товаров или услуг из другой страны.','Компания закупает оборудование за рубежом.'],
-['Инвестиции','Инвестиции','Вложение денег или ресурсов ради возможного будущего результата.','Компания покупает оборудование для развития.'],
-['Инвестор','Инвестиции','Человек или организация, вкладывающие капитал.','Инвестор финансирует проект.'],
-['Инновация','Технологии','Новое или улучшенное решение, применяемое на практике.','Предприятие внедряет новую технологию.'],
-['Инфляция','Экономика','Устойчивый рост общего уровня цен.','На ту же сумму со временем можно купить меньше товаров.'],
-['Капитал','Финансы','Деньги, имущество и другие ресурсы для развития дела.','Для открытия пекарни нужны деньги и оборудование.'],
-['Капитализация','Финансы','Рыночная стоимость компании, рассчитанная по стоимости её акций.','Цена акции умножается на количество акций.'],
-['Кассовый разрыв','Финансы','Ситуация, когда платить нужно сейчас, а деньги поступят позже.','Поставщику нужно заплатить сегодня, клиент оплатит через месяц.'],
-['Клиент','Маркетинг','Человек или организация, покупающие продукт или услугу.','Покупатель доставки — клиент сервиса.'],
-['Конкуренция','Экономика','Соперничество компаний за покупателей и ресурсы.','Магазины конкурируют ценой и качеством.'],
-['Кредит','Финансы','Деньги, предоставленные на условиях возврата и оплаты процентов, если они предусмотрены.','Банк выдаёт компании кредит на оборудование.'],
-['Ликвидность','Финансы','Способность актива быстро превращаться в деньги без существенной потери стоимости.','Деньги на счёте ликвиднее здания.'],
-['Лизинг','Финансы','Форма финансирования, при которой имущество предоставляется в пользование на условиях договора.','Компания использует автомобиль по договору лизинга.'],
-['Маржа','Финансы','Разница между выручкой и выбранной базой затрат.','Продажа за 10 000 при закупке за 7 000 даёт разницу 3 000.'],
-['Маркетинг','Маркетинг','Изучение потребностей покупателей и работа с предложением и продвижением продукта.','Компания выясняет, что нужно клиентам.'],
-['Менеджмент','Менеджмент','Организация работы людей и ресурсов для достижения целей.','Руководитель распределяет задачи и бюджет.'],
-['Монополия','Экономика','Рыночная ситуация, при которой один продавец занимает исключительное положение.','У покупателей почти нет альтернативных поставщиков.'],
-['Наценка','Финансы','Сумма, добавленная к закупочной цене товара.','Купили товар за 5 000 и добавили 2 000.'],
-['Налог','Право и налоги','Обязательный платёж государству, установленный законом.','Компания перечисляет налоги в бюджет.'],
-['Оборот','Финансы','Общая сумма продаж или операций за определённый период.','Магазин продал товаров на 5 миллионов за месяц.'],
-['Операционные расходы','Финансы','Затраты на повседневную деятельность компании.','Аренда, зарплата и коммунальные платежи.'],
-['Партнёрство','Предпринимательство','Сотрудничество нескольких сторон ради общей цели.','Два человека вместе открывают компанию.'],
-['Пассив','Бухгалтерия','Источники финансирования и обязательства организации в балансе.','Кредит относится к обязательствам.'],
-['Прибыль','Финансы','Положительная разница между доходами и расходами.','Доходы 1 миллион, расходы 800 тысяч — прибыль 200 тысяч.'],
-['Рентабельность','Финансы','Показатель эффективности, сопоставляющий прибыль с выручкой, активами или затратами.','Рентабельность продаж показывает долю прибыли в выручке.'],
-['Рынок','Экономика','Система отношений между продавцами и покупателями.','Рынок смартфонов объединяет производителей и покупателей.'],
-['Себестоимость','Бухгалтерия','Затраты, связанные с производством товара или оказанием услуги.','В себестоимость хлеба входят ингредиенты и работа.'],
-['Спрос','Экономика','Количество товара, которое покупатели готовы и способны приобрести.','Если покупателей становится больше, спрос может вырасти.'],
-['Стартап','Предпринимательство','Молодая компания, которая ищет и проверяет масштабируемую бизнес-модель.','Команда создаёт приложение и проверяет интерес клиентов.'],
-['Стратегия','Менеджмент','Долгосрочный план целей и способов их достижения.','Компания планирует развивать онлайн-продажи.'],
-['Субсидия','Экономика','Финансовая поддержка на определённую цель и условиях.','Государство поддерживает отдельные отрасли.'],
-['Точка безубыточности','Финансы','Объём продаж, при котором доходы равны расходам.','Кафе продаёт достаточно блюд, чтобы покрыть затраты.'],
-['Франчайзинг','Предпринимательство','Использование бренда и бизнес-системы другой компании по договору.','Предприниматель открывает кафе известной сети.'],
-['Целевая аудитория','Маркетинг','Группа людей, для которых предназначен продукт или услуга.','Платформа ориентируется на школьников и студентов.'],
-['Чистая прибыль','Бухгалтерия','Финансовый результат после учёта расходов и налогов.','Это итог после оплаты расходов и обязательств.'],
-['Экспорт','Международная торговля','Продажа товаров и услуг за рубеж.','Казахстанская компания продаёт продукцию в другие страны.'],
-['Акция','Инвестиции','Ценная бумага, подтверждающая долю в акционерном обществе.','Покупая акцию, инвестор приобретает долю.'],
-['Облигация','Инвестиции','Долговая ценная бумага, по которой эмитент привлекает деньги.','Покупатель облигации предоставляет деньги эмитенту.'],
-['IPO','Инвестиции','Первое публичное размещение акций компании.','Компания впервые предлагает акции широкому кругу инвесторов.'],
-['B2B','Предпринимательство','Модель продаж, при которой компания работает с другими компаниями.','Поставщик продаёт упаковку производителю.'],
-['B2C','Предпринимательство','Модель продаж товаров или услуг конечным потребителям.','Магазин продаёт одежду покупателям.'],
-['CRM','Технологии','Система управления отношениями с клиентами.','Компания хранит заявки и историю общения.'],
-['KPI','Менеджмент','Ключевой показатель эффективности.','Для отдела продаж KPI может быть число заключённых сделок.'],
-['ROI','Финансы','Показатель отдачи от вложений относительно их стоимости.','Компания сравнивает результат проекта с затратами.'],
-['EBITDA','Финансы','Показатель прибыли до процентов, налогов, износа и амортизации.','Его используют для анализа операционных результатов.'],
-['CAC','Маркетинг','Средняя стоимость привлечения одного нового клиента.','100 000 тенге рекламы на 50 клиентов — 2 000 тенге за клиента.'],
-['LTV','Маркетинг','Оценка общей ценности клиента за всё время сотрудничества.','Постоянный клиент может приносить доход несколько лет.'],
-['MVP','Предпринимательство','Минимальная версия продукта для проверки основной гипотезы.','Команда запускает простую версию приложения для теста.'],
-['Пассивный доход','Финансы','Доход от актива или деятельности, не требующей постоянного личного участия.','Аренда имущества может приносить доход.'],
-['Активный доход','Финансы','Доход, получаемый за непосредственную работу или оказание услуг.','Зарплата — пример активного дохода.'],
-['Финансовая грамотность','Финансы','Умение планировать деньги и оценивать финансовые продукты и риски.','Человек сравнивает условия кредита перед подписанием договора.'],
-['Платёжеспособность','Финансы','Способность вовремя выполнять денежные обязательства.','Компания может своевременно оплачивать счета.'],
-['Постоянные затраты','Финансы','Расходы, которые в краткосрочном периоде не меняются прямо вместе с объёмом выпуска.','Аренда помещения может оставаться одинаковой при разном количестве продаж.'],
-['Переменные затраты','Финансы','Расходы, которые меняются вместе с объёмом производства или продаж.','Чем больше хлеба пекут, тем больше требуется муки.'],
-['Маржинальный доход','Финансы','Выручка за вычетом переменных затрат.','Он помогает покрывать постоянные расходы.'],
-['Срок окупаемости','Финансы','Время, необходимое для возврата первоначальных вложений.','Предприниматель рассчитывает, когда оборудование окупится.'],
-['SWOT-анализ','Менеджмент','Метод оценки сильных и слабых сторон, возможностей и угроз.','Команда оценивает преимущества и внешние риски.'],
-['PEST-анализ','Менеджмент','Анализ политических, экономических, социальных и технологических факторов.','Компания изучает законы, доходы населения и технологии.'],
-['Стартап-экосистема','Предпринимательство','Среда основателей, инвесторов, университетов и организаций поддержки.','Акселераторы помогают молодым компаниям развиваться.'],
-['Фриланс','Предпринимательство','Самостоятельное выполнение проектов для разных заказчиков.','Дизайнер работает с несколькими компаниями.'],
-['Семейный бизнес','Предпринимательство','Компания, в управлении или владении которой участвуют члены семьи.','Несколько поколений развивают одно предприятие.'],
-['Внутренний аудит','Бухгалтерия','Оценка процессов управления, рисков и внутреннего контроля.','Специалист проверяет процессы закупок.'],
-['Раскрытие информации','Право и налоги','Предоставление существенных сведений заинтересованным лицам.','Публичная компания раскрывает отчётность.'],
-['Антимонопольное регулирование','Право и налоги','Правила и меры по защите конкуренции.','Регулятор проверяет возможный сговор компаний.'],
-['Картельный сговор','Право и налоги','Запрещённое соглашение конкурентов о ценах или разделе рынка.','Компании договариваются не снижать цены.'],
-['Инвестиционный меморандум','Инвестиции','Документ с описанием проекта, условий вложения и рисков.','Компания готовит документ для потенциальных инвесторов.'],
-['Вестинг','Инвестиции','Постепенное получение права на долю по установленному графику.','Основатель получает право на долю поэтапно.'],
-['Гиг-экономика','Экономика','Модель занятости на краткосрочных заданиях и через цифровые платформы.','Исполнитель получает отдельные заказы через приложение.'],
-['Серийный предприниматель','Предпринимательство','Человек, который запускал несколько компаний или проектов.','Основатель создаёт новые проекты после предыдущих.'],
-['Вертикальная интеграция','Менеджмент','Объединение разных этапов цепочки поставок под контролем одной компании.','Производитель приобретает поставщика сырья.'],
-['Горизонтальная интеграция','Менеджмент','Объединение компаний, работающих на одном уровне цепочки.','Одна сеть приобретает другую сеть магазинов.'],
-['Фондовый индекс','Инвестиции','Показатель изменения стоимости выбранной группы ценных бумаг.','Индекс отражает динамику набора акций.'],
-['Оборачиваемость запасов','Финансы','Показатель того, как быстро компания продаёт и обновляет запасы.','Популярный товар быстро продаётся и пополняется.'],
-['Складской запас','Торговля','Товары и материалы, которые компания хранит для продажи или использования.','Магазин хранит запас популярных товаров.'],
-['Цепочка поставок','Менеджмент','Этапы движения сырья, товаров и информации от поставщика к клиенту.','От закупки материалов до доставки готового продукта.'],
-['Коммерческая недвижимость','Недвижимость','Здания и помещения, используемые для бизнеса.','Офис, склад и торговый центр.'],
-['Девелопер','Недвижимость','Компания или специалист, организующий развитие проекта недвижимости.','Девелопер реализует строительный проект.'],
-['Смета','Строительство','Расчёт предполагаемых затрат на проект или работы.','Перед ремонтом считают материалы и оплату труда.'],
-['Товарный знак','Право и налоги','Обозначение, которое отличает товары или услуги одного лица от других.','Название и логотип могут быть зарегистрированы.'],
-['Интеллектуальная собственность','Право и налоги','Права на результаты творчества, изобретения и обозначения.','Компания владеет правами на программный код.'],
-['Лицензия','Право и налоги','Разрешение на определённую деятельность или использование объекта.','Для некоторых видов деятельности нужна лицензия.']
+const PEOPLE = [
+{
+ id: "rahimbayev",
+ name: "Айдын Рахимбаев",
+ field: "Строительство и девелопмент",
+ company: "BI Group",
+ description: "Предприниматель, связанный с развитием одного из крупнейших строительных холдингов Казахстана.",
+ bio: [
+  "Айдын Рахимбаев — казахстанский предприниматель, чья профессиональная деятельность тесно связана со строительством, девелопментом и развитием крупных инфраструктурных проектов. Он родился 20 сентября 1972 года в селе Казнаковка Восточно-Казахстанской области.",
+  "Рахимбаев получил инженерно-строительное образование в Целиноградском инженерно-строительном институте. Его ранний профессиональный опыт включал работу в строительной бригаде, где он познакомился с практической стороной строительного дела. Позднее он работал в торговой компании «АзТЭК» и участвовал в развитии строительных предприятий.",
+  "В 1995 году вместе с партнёрами была создана компания, из которой впоследствии вырос BI Group. Компания развивалась в строительной отрасли, расширяла направления деятельности и участвовала в реализации жилых, коммерческих и инфраструктурных проектов. Со временем BI Group стала заметным игроком строительного рынка Казахстана.",
+  "Помимо коммерческой деятельности, Рахимбаев участвовал в образовательных и социальных инициативах. Среди известных проектов — образовательная программа IQanat и фонд «Дом мамы». Эти инициативы связаны с поддержкой талантливых школьников из регионов и помощью семьям, оказавшимся в сложных обстоятельствах.",
+  "Его деловой путь показывает, как строительная компания может вырасти из относительно небольшого предприятия в крупную организацию с несколькими направлениями деятельности. При этом масштабирование требует не только капитала, но и управленческой системы, команды специалистов и способности работать с крупными проектами."
+ ],
+ sources: [
+  {name:"Forbes Kazakhstan — профиль Айдына Рахимбаева",url:"https://forbes.kz/ranking/object/62"},
+  {name:"Kursiv — история бизнеса BI Group",url:"https://kz.kursiv.media/2024-11-27/mgrg-rahimbaev/"}
+ ]
+},
+{
+ id: "smagulov",
+ name: "Нурлан Смагулов",
+ field: "Автомобильный бизнес и девелопмент",
+ company: "Astana Group",
+ description: "Основатель Astana Group и один из известных предпринимателей автомобильной отрасли Казахстана.",
+ bio: [
+  "Нурлан Смагулов — казахстанский предприниматель, основатель Astana Group. Он родился 2 июня 1965 года в Алма-Ате. В 1990 году окончил Казахский государственный университет имени аль-Фараби по специальности «Химия и биология».",
+  "История его предпринимательской деятельности особенно тесно связана с автомобильным рынком. В 1992 году Смагулов основал Казахскую моторную компанию «Астана Моторс». Первоначальное развитие компании было связано с продажей автомобилей и организацией сервисного обслуживания.",
+  "Со временем автомобильный бизнес стал развиваться в более широкую корпоративную структуру. Astana Group стала работать в нескольких направлениях, включая автомобильный сектор, торговую недвижимость и другие проекты. Такой подход позволил компании не ограничиваться одним источником дохода.",
+  "Одним из известных направлений группы стало развитие торгово-развлекательной недвижимости. Проекты MEGA стали частью современной городской инфраструктуры и коммерческой среды крупных городов Казахстана.",
+  "Смагулов также известен участием в благотворительных и общественных инициативах. Его предпринимательская история интересна тем, что показывает развитие бизнеса на протяжении нескольких десятилетий: от автомобильной торговли в начале 1990-х до диверсифицированной группы компаний."
+ ],
+ sources: [
+  {name:"Astana Group — официальная биография",url:"https://astana.group/ru/about/rukovodstvo/9/"},
+  {name:"Forbes Kazakhstan",url:"https://forbes.kz/"}
+ ]
+},
+{
+ id: "kim",
+ name: "Вячеслав Ким",
+ field: "Финансовые технологии",
+ company: "Kaspi.kz",
+ description: "Председатель совета директоров Kaspi.kz, один из ключевых участников развития компании.",
+ bio: [
+  "Вячеслав Ким — казахстанский предприниматель и председатель совета директоров Kaspi.kz. Его деловая деятельность связана прежде всего с финансовым сектором, цифровыми сервисами и развитием технологической платформы для повседневных потребностей клиентов.",
+  "Ким получил экономическое образование. В его профессиональной биографии есть работа в коммерческих и финансовых подразделениях различных организаций. Этот опыт стал частью его подготовки к управленческой деятельности в финансовом секторе.",
+  "Важным этапом стало участие в развитии Kaspi Bank. Впоследствии компания прошла значительную трансформацию: от традиционной банковской модели к цифровой платформе, объединяющей финансовые услуги, платежи и торговые сервисы.",
+  "Развитие Kaspi.kz показывает, насколько важны для современного бизнеса удобство продукта и регулярное использование сервиса клиентами. Цифровая платформа может объединять разные услуги в одном интерфейсе, если компания последовательно развивает технологии и инфраструктуру.",
+  "Работа Кима в совете директоров связана с корпоративным управлением и стратегическим развитием компании. Его история интересна как пример участия предпринимателя в формировании крупного цифрового бизнеса на рынке Казахстана."
+ ],
+ sources: [
+  {name:"Inform.kz — биографическая справка",url:"https://api.inform.kz/person/viacheslav-konstantinovich-kim-1736849348"},
+  {name:"Kaspi.kz — официальный сайт",url:"https://kaspi.kz/"}
+ ]
+},
+{
+ id: "turlov",
+ name: "Тимур Турлов",
+ field: "Финансы и технологии",
+ company: "Freedom Holding Corp.",
+ description: "Основатель Freedom Finance и руководитель международной финансовой группы.",
+ bio: [
+  "Тимур Турлов — предприниматель, работающий в сфере финансовых услуг и технологий. Его основная деловая история связана с созданием и развитием Freedom Finance, а позднее — международной группы Freedom Holding Corp.",
+  "В 2008 году Турлов основал Freedom Finance. Первоначально деятельность компании была связана с брокерскими и инвестиционными услугами. В 2012 году компания вышла на рынок Казахстана, который впоследствии стал одним из ключевых направлений развития группы.",
+  "Важным этапом стало публичное размещение акций Freedom Holding Corp. на американской бирже Nasdaq в октябре 2019 года. Выход на публичный рынок стал значимым событием для компании и открыл новые возможности для привлечения капитала и международного развития.",
+  "Со временем группа расширила набор услуг. Помимо инвестиционного направления, в её экосистеме появились банковские, страховые, платёжные и другие цифровые сервисы. Такая стратегия отражает стремление объединить разные финансовые продукты в единую клиентскую инфраструктуру.",
+  "История Freedom показывает, как компания может вырасти из специализированного финансового бизнеса в международную группу. При этом развитие публичной компании требует прозрачности, раскрытия информации, управления рисками и соблюдения требований рынков капитала."
+ ],
+ sources: [
+  {name:"Официальный сайт Тимура Турлова",url:"https://tt.bankffin.kz/ru"},
+  {name:"Freedom Holding Corp.",url:"https://freedomholdingcorp.com/"}
+ ]
+},
+{
+ id: "baitasov",
+ name: "Арманжан Байтасов",
+ field: "Медиа и телекоммуникации",
+ company: "Tan Media Group",
+ description: "Предприниматель и медиаменеджер, развивающий проекты в медиа, коммуникациях и других направлениях.",
+ bio: [
+  "Арманжан Байтасов — казахстанский предприниматель и медиаменеджер. Его деятельность связана с созданием и развитием средств массовой информации, телекоммуникационных и других коммерческих проектов.",
+  "Одним из ранних известных этапов его карьеры стало развитие телевизионных проектов. В дальнейшем Байтасов участвовал в создании и управлении медиакомпаниями, а также в развитии новых форматов распространения информации.",
+  "Среди связанных с ним проектов — медиагруппы Tan Media Group и United Media Group. В их портфеле представлены различные медиаактивы, включая Forbes Kazakhstan, Forbes Georgia, Arbat Media, MuzzOne и Business FM. Конкретный состав активов и доли участия могут меняться со временем.",
+  "Помимо медиа, Байтасов участвует в проектах в сфере телекоммуникаций, технологий и коммерческой недвижимости. Его деятельность показывает, что медиабизнес может развиваться не только за счёт публикаций, но и через рекламные технологии, цифровые платформы и дополнительные направления.",
+  "Отдельное направление его общественной деятельности связано с образованием и поддержкой предпринимательского сообщества. В частности, он участвовал в образовательном проекте IQanat и других инициативах.",
+  "Его профессиональный путь интересен с точки зрения построения медиабизнеса: работа с аудиторией, развитие брендов, управление редакционными и коммерческими процессами, а также адаптация к цифровому рынку."
+ ],
+ sources: [
+  {name:"Forbes Kazakhstan — профиль",url:"https://forbes.kz/ranking/object/76"},
+  {name:"Forbes Kazakhstan — материалы о предпринимателе",url:"https://forbes.kz/"}
+ ]
+},
+{
+ id: "kenzhekhanuly",
+ name: "Рауан Кенжеханулы",
+ field: "Образование и технологии",
+ company: "Bilim Group",
+ description: "Предприниматель в сфере образовательных технологий и руководитель Bilim Group.",
+ bio: [
+  "Рауан Кенжеханулы — казахстанский предприниматель и руководитель, работающий на пересечении образования, цифровых технологий и развития казахского языка. Он является одним из ключевых участников развития Bilim Group.",
+  "Его профессиональный путь отличается от классической истории промышленного предпринимателя. В начале карьеры Кенжеханулы работал в медиа, общественных и образовательных структурах. Позднее его деятельность всё больше была связана с цифровыми образовательными продуктами.",
+  "В Bilim Group он прошёл путь от работы в технологической команде до руководящих позиций. Компания развивала такие продукты, как iTest, BilimLand, Kitap.kz, iMektep и Twig-Bilim. Эти проекты направлены на использование цифровых инструментов в обучении.",
+  "Одним из направлений развития стали платформы для организации школьного образования. В период пандемии особое значение приобрели решения для дистанционного обучения. Цифровые платформы помогали образовательным организациям продолжать учебный процесс в условиях ограничений.",
+  "В 2025 году Кенжеханулы стал генеральным директором Bilim Group. Его работа связана с развитием образовательных платформ, управлением технологическими командами и масштабированием цифровых продуктов.",
+  "Этот пример показывает, что предпринимательство не ограничивается торговлей и производством. Создание цифрового образовательного продукта также требует бизнес-модели, команды разработчиков, понимания пользователей и постоянного улучшения сервиса."
+ ],
+ sources: [
+  {name:"Bilim Group — официальная команда",url:"https://bilim.group/team/ru"},
+  {name:"Forbes Kazakhstan — профиль",url:"https://forbes.kz/ranking/object/rauan-kenzhehanuly"}
+ ]
+},
+{
+ id: "lavrentyev",
+ name: "Андрей Лаврентьев",
+ field: "Автомобильная промышленность",
+ company: "Allur",
+ description: "Предприниматель и руководитель, связанный с развитием автомобильного производства в Казахстане.",
+ bio: [
+  "Андрей Лаврентьев — казахстанский предприниматель, чья деятельность связана с автомобильным бизнесом, промышленностью и развитием производственных проектов.",
+  "В начале профессиональной карьеры он работал в направлениях, связанных с таможней, логистикой и автомобильной торговлей. Этот опыт помог ему познакомиться с цепочкой поставок, импортными операциями и особенностями автомобильного рынка.",
+  "В 2003 году Лаврентьев стал одним из основателей AllurAuto. В дальнейшем бизнес развивался и расширялся, а группа компаний Allur стала заметным участником автомобильной отрасли Казахстана.",
+  "Автомобильный бизнес включает намного больше, чем продажу машин. Он требует организации поставок, сервисного обслуживания, работы с дилерскими сетями, управления запасными частями и взаимодействия с производителями.",
+  "Промышленное направление особенно важно для экономики, поскольку производство автомобилей и комплектующих связано с рабочими местами, подготовкой специалистов, развитием поставщиков и технологической инфраструктуры.",
+  "Профессиональный путь Лаврентьева можно рассматривать как пример развития бизнеса от автомобильной торговли к более сложной промышленной и корпоративной структуре."
+ ],
+ sources: [
+  {name:"Inform.kz — биография",url:"https://www.inform.kz/person/andrei-sergeevich-lavrentev-1749649277/"},
+  {name:"Allur — официальный сайт",url:"https://allur.kz/"}
+ ]
+},
+{
+ id: "baitasov-askar",
+ name: "Аскар Байтасов",
+ field: "Ресторанный бизнес",
+ company: "ABR",
+ description: "Основатель ресторанного холдинга ABR, развивающего несколько ресторанных концепций.",
+ bio: [
+  "Аскар Байтасов — казахстанский предприниматель в сфере ресторанного бизнеса. Его профессиональная деятельность связана с развитием ресторанной группы ABR и созданием различных гастрономических концепций.",
+  "История будущей ресторанной группы связана с рестораном «Бочонок», который стал отправной точкой для знакомства Байтасова с ресторанной индустрией. В интервью предприниматель рассказывал о раннем опыте знакомства с внутренними процессами ресторана и работе команды.",
+  "Позже Байтасов сосредоточился на развитии собственного ресторанного бизнеса. ABR постепенно сформировала портфель заведений с разными форматами, аудиториями и кухнями. Среди известных проектов группы — Del Papa, Cafeteria, «Огонёк», AUYL и другие концепции.",
+  "Развитие ресторанной группы требует управления большим количеством процессов: закупками, качеством продуктов, персоналом, арендой, маркетингом, меню и обслуживанием гостей. При этом каждая концепция должна иметь собственное позиционирование и понятную аудиторию.",
+  "Отдельным направлением стало развитие цифровых решений для ресторанной индустрии. Это показывает стремление использовать технологии не только в обслуживании гостей, но и в управлении внутренними процессами.",
+  "История ABR интересна как пример построения бизнеса в сфере услуг. Здесь важны не только помещение и меню, но и стабильное качество, команда, узнаваемость бренда и способность создавать новые концепции."
+ ],
+ sources: [
+  {name:"ABR — официальный сайт и история",url:"https://www.abr.kz/about"},
+  {name:"WhereToEat — интервью с Аскаром Байтасовым",url:"https://www.wheretoeat.kz/publications/interviews/askar-baytasov-ya-khochu-postroit-rayskiy-sad-a-potom-vozvesti-vokrug-nego-zheleznyy-zabor/"},
+  {name:"Forbes Kazakhstan — профиль",url:"https://forbes.kz/ranking/object/askar-baytasov"}
+ ]
+},
+{
+ id: "kopbayev",
+ name: "Канат Копбаев",
+ field: "Инвестиции и диверсифицированный бизнес",
+ company: "Kusto Group",
+ description: "Партнёр-основатель Kusto Group, участвующий в развитии международных проектов группы.",
+ bio: [
+  "Канат Копбаев — казахстанский предприниматель и партнёр-основатель Kusto Group. Его деятельность связана с инвестициями, международным развитием бизнеса, строительством и промышленными проектами.",
+  "Профессиональная история Копбаева включает работу в деловой среде Казахстана и участие в развитии компаний различных направлений. Впоследствии он стал одним из партнёров Kusto Group, международной инвестиционной группы с проектами в нескольких странах.",
+  "В структуре Kusto Group Копбаев связан со стратегическим развитием международных партнёрств и строительным направлением. Среди направлений деятельности группы — девелопмент, производство строительных материалов, логистика и другие проекты.",
+  "Международная структура бизнеса требует учитывать разные рынки, законодательные системы, деловые культуры и условия конкуренции. Поэтому работа инвестиционной группы отличается от управления одной компанией на одном локальном рынке.",
+  "Пример Kusto Group показывает модель диверсифицированного бизнеса, когда капитал и управленческие ресурсы распределяются между несколькими отраслями и странами. Такая модель открывает дополнительные возможности, но требует сложной системы управления рисками.",
+  "Копбаев интересен как пример предпринимателя, чья деятельность связана не с одним потребительским брендом, а с развитием корпоративных партнёрств и инвестиционных направлений."
+ ],
+ sources: [
+  {name:"Kusto Group — официальная биография",url:"https://www.kustogroup.com/ru/leadership/leader_kanat.php"},
+  {name:"Forbes Kazakhstan — профиль",url:"https://forbes.kz/ranking/object/989"}
+ ]
+}
 ];
 
-let activeLetter='';
+function renderPeople() {
+  const root = document.getElementById("peopleContent");
+  if (!root) return;
 
-function renderTerms(){
- const query=normalize($('#termSearch').value);
- const category=$('#termCategory').value;
- const found=terms.filter(term=>
-  (!category||term[1]===category)&&
-  (!activeLetter||term[0].toLocaleUpperCase('ru').startsWith(activeLetter))&&
-  (!query||normalize(term.join(' ')).includes(query))
- );
+  root.className = "";
+  root.innerHTML = `
+    <input class="search-box" id="peopleSearch"
+      type="search" placeholder="Найти предпринимателя или компанию...">
 
- $('#termCount').textContent=`Терминов в словаре: ${terms.length} • Найдено: ${found.length}`;
+    <div class="filters" id="peopleFilters">
+      <button class="filter-button active" data-field="all">Все отрасли</button>
+      ${[...new Set(PEOPLE.map(p => p.field))].map(field => `
+        <button class="filter-button" data-field="${field}">${field}</button>
+      `).join("")}
+    </div>
 
- $('#termGrid').innerHTML=found.map(term=>`
-  <article class="card">
-   <div class="card-body">
-    <span class="tag">${escapeHTML(term[1])}</span>
-    <h3>${escapeHTML(term[0])}</h3>
-    <p>${escapeHTML(term[2])}</p>
-    <span class="more" onclick="openTerm(${terms.indexOf(term)})">Подробнее →</span>
-   </div>
-  </article>
- `).join('')||'<div class="empty">По этому запросу ничего не найдено.</div>';
+    <p style="color:#a6a39b;font-size:12px;margin-bottom:20px;">
+      В базе: <strong style="color:#c9a45c;">${PEOPLE.length}</strong> предпринимателей
+    </p>
+
+    <div class="grid" id="peopleCards"></div>
+  `;
+
+  let selectedField = "all";
+  let query = "";
+
+  function updatePeople() {
+    const filtered = PEOPLE.filter(person => {
+      const matchesField =
+        selectedField === "all" || person.field === selectedField;
+
+      const search = query.toLowerCase();
+
+      const matchesQuery =
+        person.name.toLowerCase().includes(search) ||
+        person.company.toLowerCase().includes(search) ||
+        person.field.toLowerCase().includes(search) ||
+        person.description.toLowerCase().includes(search);
+
+      return matchesField && matchesQuery;
+    });
+
+    const cards = document.getElementById("peopleCards");
+
+    cards.innerHTML = filtered.length
+      ? filtered.map(person => `
+        <article class="card">
+          <div class="section-kicker">${person.field}</div>
+          <h3>${person.name}</h3>
+          <div class="gold-line"></div>
+          <p><strong style="color:#e4c98f;">${person.company}</strong></p>
+          <p style="margin-top:10px;">${person.description}</p>
+          <button class="btn btn-outline"
+            style="margin-top:18px;"
+            data-person="${person.id}">
+            ЧИТАТЬ БИОГРАФИЮ →
+          </button>
+        </article>
+      `).join("")
+      : `<div class="placeholder">Предприниматель не найден.</div>`;
+
+    cards.querySelectorAll("[data-person]").forEach(button => {
+      button.addEventListener("click", () => {
+        openPerson(button.dataset.person);
+      });
+    });
+  }
+
+  document.getElementById("peopleSearch").addEventListener("input", e => {
+    query = e.target.value.trim();
+    updatePeople();
+  });
+
+  document.querySelectorAll("#peopleFilters button").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedField = button.dataset.field;
+
+      document.querySelectorAll("#peopleFilters button")
+        .forEach(b => b.classList.remove("active"));
+
+      button.classList.add("active");
+      updatePeople();
+    });
+  });
+
+  updatePeople();
 }
 
-function openTerm(index){
- const term=terms[index];
- openModal(term[0],`
-  <div class="tag">${escapeHTML(term[1])}</div>
-  <h3>Простое объяснение</h3>
-  <p>${escapeHTML(term[2])}</p>
-  <h3>Пример</h3>
-  <p>${escapeHTML(term[3])}</p>
- `);
+function openPerson(id) {
+  const person = PEOPLE.find(p => p.id === id);
+  if (!person) return;
+
+  openModal(`
+    <div class="eyebrow">${person.field}</div>
+    <h2>${person.name}</h2>
+    <p style="color:#c9a45c;font-size:13px;">
+      Компания / проект: ${person.company}
+    </p>
+    <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:22px 0;">
+    ${person.bio.map(paragraph => `<p>${paragraph}</p>`).join("")}
+    <div style="margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);">
+      <strong style="color:#c9a45c;">Источники и дополнительное чтение</strong>
+      ${person.sources.map(source => `
+        <p style="margin-top:12px;">
+          <a href="${source.url}" target="_blank" rel="noopener noreferrer"
+             style="color:#e4c98f;text-decoration:underline;">
+            ${source.name} ↗
+          </a>
+        </p>
+      `).join("")}
+    </div>
+    <p style="font-size:11px;color:#a6a39b;margin-top:20px;">
+      Биографическая справка QAZAQ BUSINESS. Должности, состав активов
+      и другие сведения могут меняться. Для актуальной информации
+      используйте указанные источники.
+    </p>
+  `);
 }
 
-const categories=[...new Set(terms.map(term=>term[1]))].sort();
-categories.forEach(category=>{
- $('#termCategory').add(new Option(category,category));
-});
+renderPeople();
 
-'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('').forEach(letter=>{
- const button=document.createElement('button');
- button.textContent=letter;
- button.addEventListener('click',()=>{
-  activeLetter=activeLetter===letter?'':letter;
-  $('#termSearch').value='';
-  renderTerms();
- });
- $('#alphabet').append(button);
-});
 
-$('#termSearch').addEventListener('input',()=>{
- activeLetter='';
- renderTerms();
-});
-$('#termCategory').addEventListener('change',renderTerms);
-renderTerms();
+
 
 // ==========================================
-// ГЕРОИ КАЗАХСТАНА
-// Стартовые публичные профили.
-// Источники для проверки — ссылки в карточках.
+// QAZAQ BUSINESS — ЧАСТЬ 5
+// НОВОСТИ И АНАЛИТИКА
 // ==========================================
 
-const heroes=[
- {
-  name:'Айдын Рахимбаев',
-  field:'Строительство',
-  role:'Председатель совета директоров BI Group',
-  bio:'Предприниматель, связанный с развитием строительного и девелоперского бизнеса в Казахстане. Для расширенной биографии необходимо изучить историю компании, её проекты и публичную отчётность.',
-  source:'https://bi.group/'
- },
- {
-  name:'Арманжан Байтасов',
-  field:'Медиа',
-  role:'Предприниматель в медиаиндустрии',
-  bio:'Известен деятельностью в медиабизнесе Казахстана. При подготовке подробного профиля следует отдельно проверить историю его проектов, деловые роли и публичные интервью.',
-  source:'https://forbes.kz/'
- },
- {
-  name:'Аскар Байтасов',
-  field:'Ресторанный бизнес',
-  role:'Основатель ресторанного холдинга ABR',
-  bio:'Предприниматель ресторанной индустрии. Его бизнес связан с развитием ресторанных проектов и сферы общественного питания.',
-  source:'https://kz.kursiv.media/'
- },
- {
-  name:'Нурлан Смагулов',
-  field:'Автомобильный бизнес',
-  role:'Основатель Astana Group',
-  bio:'Предприниматель, связанный с автомобильным бизнесом, торговыми центрами и другими направлениями группы компаний.',
-  source:'https://forbes.kz/'
- },
- {
-  name:'Вячеслав Ким',
-  field:'Финансы и технологии',
-  role:'Предприниматель, связанный с Kaspi.kz',
-  bio:'Один из известных участников казахстанского финансово-технологического бизнеса. Для полноценного материала важно разделять личные роли, структуру собственности и деятельность компании.',
-  source:'https://ir.kaspi.kz/'
- },
- {
-  name:'Тимур Турлов',
-  field:'Финансы и инвестиции',
-  role:'Основатель Freedom',
-  bio:'Предприниматель финансового сектора, связанный с развитием инвестиционных и финансовых сервисов.',
-  source:'https://ir.freedomholdingcorp.com/'
- },
- {
-  name:'Рауан Кенжеханулы',
-  field:'Образование и технологии',
-  role:'Предприниматель в сфере образовательных технологий',
-  bio:'Связан с развитием цифровых образовательных проектов и образовательной инфраструктуры.',
-  source:'https://bilim.group/'
- },
- {
-  name:'Канат Копбаев',
-  field:'Инвестиции и строительство',
-  role:'Предприниматель, связанный с Kusto Group',
-  bio:'Работает в сфере инвестиций и развития бизнеса в разных отраслях. Для подробной биографии требуется проверка по независимым источникам.',
-  source:'https://kustogroup.com/'
- },
- {
-  name:'Ерлан Сагадиев',
-  field:'Пищевая промышленность',
-  role:'Предприниматель, связанный с FoodMaster',
-  bio:'Связан с развитием бизнеса в пищевой промышленности Казахстана.',
-  source:'https://forbes.kz/'
- },
- {
-  name:'Андрей Лаврентьев',
-  field:'Автомобильный бизнес',
-  role:'Руководитель автомобильного бизнеса Allur',
-  bio:'Предприниматель автомобильной отрасли, связанный с развитием производства и автомобильного рынка Казахстана.',
-  source:'https://allur.kz/'
- },
- {
-  name:'Асет Ахметов',
-  field:'Технологии',
-  role:'Сооснователь Sergek Group',
-  bio:'Связан с технологическими решениями в области городской инфраструктуры и интеллектуальных транспортных систем.',
-  source:'https://sergek.com/'
- },
- {
-  name:'Кайрат Мажибаев',
-  field:'Пищевая промышленность',
-  role:'Предприниматель, связанный с RG Brands',
-  bio:'Известен деятельностью в пищевой промышленности и производстве потребительских товаров.',
-  source:'https://rgbrands.com/'
- }
+const QB_NEWS = [
+  {
+    id: 1,
+    date: "9 декабря 2026",
+    category: "Экономика",
+    tag: "Макроэкономика",
+    title: "Азиатский банк развития пересмотрел прогноз роста экономики Казахстана",
+    summary: "АБР скорректировал ожидания по росту ВВП Казахстана на 2026 и 2027 годы.",
+    body: `
+      <p>Азиатский банк развития пересмотрел прогноз экономического роста Казахстана. Согласно опубликованному 9 декабря обзору, ожидаемый рост ВВП в 2026 году составляет 4,6% против предыдущей оценки 4,8%.</p>
+      <p>При этом прогноз на 2027 год повышен с 4,5% до 4,8%. Среди факторов, влияющих на динамику экономики, банк выделяет ограничения нефтедобычи, инвестиционную активность и внутренний спрос.</p>
+      <h3>Почему это важно</h3>
+      <p>Прогнозы международных организаций помогают бизнесу оценивать экономическую среду. Однако прогноз — это не гарантия: фактические результаты могут отличаться.</p>
+      <p><strong>На что обратить внимание предпринимателям:</strong> стоимость заёмных средств, спрос внутри страны, инвестиции и ситуацию в отраслях, не связанных напрямую с добычей нефти.</p>
+    `,
+    source: "Qazinform",
+    url: "https://qazinform.com/news/adb-revises-kazakhstans-growth-outlook-for-2026-upgrades-2027-forecast-2a22a1"
+  },
+  {
+    id: 2,
+    date: "8 декабря 2026",
+    category: "Технологии",
+    tag: "Искусственный интеллект",
+    title: "Freedom Holding сообщил о заказе чипов NVIDIA для проекта AI Hub",
+    summary: "Компания заявила о первом заказе оборудования стоимостью более 400 млн долларов для будущего проекта.",
+    body: `
+      <p>По сообщению Reuters от 8 декабря, Freedom Holding заявила о размещении первого заказа на чипы NVIDIA стоимостью более 400 млн долларов для планируемого Sovereign AI Hub.</p>
+      <p>Поставка оборудования зависит от получения необходимых экспортных разрешений США. Проект связан с развитием вычислительной инфраструктуры и сервисов искусственного интеллекта в Казахстане.</p>
+      <h3>Что это может означать для рынка</h3>
+      <p>Развитие вычислительных мощностей потенциально создаёт возможности для IT-компаний, разработчиков программного обеспечения, банков и организаций, которым нужны AI-сервисы.</p>
+      <p>При этом крупные технологические проекты требуют значительных инвестиций, квалифицированных специалистов и устойчивого спроса на будущие услуги.</p>
+    `,
+    source: "Reuters",
+    url: "https://www.reuters.com/world/asia-pacific/kazakhstans-freedom-holding-says-chip-deal-with-nvidia-track-2026-12-08/"
+  },
+  {
+    id: 3,
+    date: "10 декабря 2026",
+    category: "Промышленность",
+    tag: "Производство",
+    title: "Казахстан запустил 160 промышленных проектов на 1 трлн тенге",
+    summary: "В экономической повестке страны заметное место занимает развитие промышленного производства.",
+    body: `
+      <p>По данным публикации Qazinform от 10 декабря, в Казахстане в течение 2026 года запущено 160 промышленных проектов общей стоимостью около 1 трлн тенге.</p>
+      <h3>Почему это важно</h3>
+      <p>Промышленные проекты могут создавать рабочие места, развивать региональную инфраструктуру и расширять производство товаров внутри страны.</p>
+      <p>Для оценки результата важно смотреть не только на сумму инвестиций и количество открытых объектов, но и на фактический выпуск продукции, производительность, экспорт и устойчивость предприятий.</p>
+    `,
+    source: "Qazinform — раздел экономики",
+    url: "https://qazinform.com/category/economy_s20082"
+  },
+  {
+    id: 4,
+    date: "10 декабря 2026",
+    category: "Малый бизнес",
+    tag: "Предпринимательство",
+    title: "В Казахстане обсуждают новые условия проверок малого бизнеса",
+    summary: "В деловой повестке обсуждаются предложения, связанные с контрольной нагрузкой на предпринимателей.",
+    body: `
+      <p>В декабрьской деловой повестке Казахстана появилась тема возможных изменений в подходе к проверкам малого бизнеса. В частности, обсуждаются предложения о трёхлетнем периоде без проверок для части предпринимателей.</p>
+      <p>Важно различать предложение, законопроект и уже вступившую в силу норму. Само обсуждение инициативы ещё не означает, что правила изменились.</p>
+      <h3>Что следует проверить предпринимателю</h3>
+      <p>Перед принятием решений необходимо изучить действующие нормы, официальные разъяснения государственных органов и дату вступления конкретных изменений в силу.</p>
+    `,
+    source: "DKNews — экономика",
+    url: "https://dknews.kz/ru/ekonomika"
+  }
 ];
 
-const heroCategories=[...new Set(heroes.map(hero=>hero.field))].sort();
-heroCategories.forEach(category=>{
- $('#heroCategory').add(new Option(category,category));
-});
+const QB_NEWS_CATEGORIES = [
+  "Все темы",
+  "Экономика",
+  "Технологии",
+  "Промышленность",
+  "Малый бизнес"
+];
 
-function renderHeroes(){
- const query=normalize($('#heroSearch').value);
- const category=$('#heroCategory').value;
- const found=heroes.filter(hero=>
-  (!category||hero.field===category)&&
-  (!query||normalize([hero.name,hero.field,hero.role,hero.bio].join(' ')).includes(query))
- );
+let qbNewsCategory = "Все темы";
+let qbNewsSearch = "";
 
- $('#heroCount').textContent=`Профилей в стартовом каталоге: ${heroes.length} • Найдено: ${found.length}`;
+function qbNewsMount() {
+  let section = document.getElementById("news");
+  if (!section) return null;
 
- $('#heroGrid').innerHTML=found.map(hero=>`
-  <article class="card">
-   <div class="card-body">
-    <span class="tag">${escapeHTML(hero.field)}</span>
-    <h3>${escapeHTML(hero.name)}</h3>
-    <p>${escapeHTML(hero.role)}</p>
-    <span class="more" onclick="openHero(${heroes.indexOf(hero)})">Биография →</span>
-   </div>
-  </article>
- `).join('')||'<div class="empty">Предприниматели не найдены.</div>';
+  let mount = document.getElementById("qb-news-app");
+  if (!mount) {
+    mount = document.createElement("div");
+    mount.id = "qb-news-app";
+    section.appendChild(mount);
+  }
+  return mount;
 }
 
-function openHero(index){
- const hero=heroes[index];
- openModal(hero.name,`
-  <div class="tag">${escapeHTML(hero.field)}</div>
-  <h3>${escapeHTML(hero.role)}</h3>
-  <p>${escapeHTML(hero.bio)}</p>
-  <div class="notice">
-   Это краткая справка, а не заключение о происхождении капитала или безупречной репутации. Перед публикацией полноценной биографии необходимо проверить независимые источники, судебные и регуляторные сведения, корпоративную отчётность и контекст.
-  </div>
-  <p><a class="source-link" href="${hero.source}" target="_blank" rel="noopener">Перейти к источнику ↗</a></p>
- `);
+function qbAnalyticsMount() {
+  let section = document.getElementById("analytics");
+  if (!section) return null;
+
+  let mount = document.getElementById("qb-analytics-app");
+  if (!mount) {
+    mount = document.createElement("div");
+    mount.id = "qb-analytics-app";
+    section.appendChild(mount);
+  }
+  return mount;
 }
 
-$('#heroSearch').addEventListener('input',renderHeroes);
-$('#heroCategory').addEventListener('change',renderHeroes);
-renderHeroes();
+function qbAddStyles() {
+  if (document.getElementById("qb-part5-styles")) return;
+
+  const style = document.createElement("style");
+  style.id = "qb-part5-styles";
+  style.textContent = `
+    #qb-news-app, #qb-analytics-app {
+      width: 100%;
+      margin-top: 32px;
+      color: inherit;
+    }
+
+    .qb5-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .qb5-search {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 14px 16px;
+      color: inherit;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 3px;
+      outline: none;
+      font: inherit;
+    }
+
+    .qb5-search:focus {
+      border-color: #c9a45c;
+    }
+
+    .qb5-filter {
+      padding: 12px 14px;
+      color: inherit;
+      background: #171717;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 3px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .qb5-news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 16px;
+    }
+
+    .qb5-news-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+      padding: 22px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.12);
+      transition: border-color .2s, transform .2s;
+    }
+
+    .qb5-news-card:hover {
+      border-color: #b99a5b;
+      transform: translateY(-3px);
+    }
+
+    .qb5-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .qb5-tag {
+      color: #d6b875;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+    }
+
+    .qb5-news-card h3 {
+      margin: 18px 0 12px;
+      line-height: 1.35;
+      font-size: 19px;
+    }
+
+    .qb5-news-card p {
+      color: #bdbdbd;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .qb5-read {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 18px;
+      color: #d6b875;
+      background: none;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .qb5-read:hover {
+      color: #fff;
+    }
+
+    .qb5-article {
+      line-height: 1.8;
+      color: #ddd;
+    }
+
+    .qb5-article h3 {
+      margin-top: 24px;
+      color: #d6b875;
+    }
+
+    .qb5-article a {
+      color: #d6b875;
+    }
+
+    .qb5-empty {
+      padding: 30px;
+      color: #aaa;
+      border: 1px dashed rgba(255,255,255,.2);
+      text-align: center;
+    }
+
+    .qb5-indicator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .qb5-indicator {
+      padding: 22px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .qb5-indicator small {
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .qb5-indicator h3 {
+      margin: 12px 0;
+      color: #d6b875;
+      font-size: 22px;
+    }
+
+    .qb5-indicator p {
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .qb5-note {
+      margin: 20px 0;
+      padding: 18px;
+      border-left: 2px solid #c9a45c;
+      background: rgba(255,255,255,.035);
+      color: #bbb;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .qb5-source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .qb5-source {
+      display: block;
+      padding: 16px;
+      color: inherit;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.025);
+    }
+
+    .qb5-source strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #d6b875;
+    }
+
+    .qb5-source span {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media(max-width:600px) {
+      .qb5-news-card { padding: 18px; }
+      .qb5-news-card h3 { font-size: 17px; }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function qbOpenNews(id) {
+  const item = QB_NEWS.find(news => news.id === id);
+  if (!item) return;
+
+  const content = `
+    <div class="qb5-article">
+      <div class="qb5-meta">
+        <span>${item.date}</span>
+        <span>${item.category}</span>
+      </div>
+      <h2>${item.title}</h2>
+      ${item.body}
+      <p><strong>Источник:</strong>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.source}</a>
+      </p>
+      <p style="color:#999;font-size:12px">
+        Материал подготовлен на основе указанного источника. Для принятия деловых решений проверяйте первичные документы и официальные публикации.
+      </p>
+    </div>
+  `;
+
+  if (typeof openModal === "function") {
+    openModal(item.title, content);
+  } else {
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.write(`<title>${item.title}</title><main style="max-width:760px;margin:40px auto;padding:20px;font:16px/1.7 Arial;color:#222">${content}</main>`);
+      win.document.close();
+    }
+  }
+}
+
+function qbRenderNews() {
+  const mount = qbNewsMount();
+  if (!mount) return;
+
+  const filtered = QB_NEWS.filter(item => {
+    const matchesCategory =
+      qbNewsCategory === "Все темы" ||
+      item.category === qbNewsCategory;
+
+    const query = qbNewsSearch.toLowerCase().trim();
+    const matchesSearch =
+      !query ||
+      `${item.title} ${item.summary} ${item.category} ${item.tag}`
+        .toLowerCase()
+        .includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  mount.innerHTML = `
+    <div class="qb5-toolbar">
+      <input
+        class="qb5-search"
+        id="qb5-news-search"
+        type="search"
+        placeholder="Поиск по новостям..."
+        value="${qbNewsSearch.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"
+        aria-label="Поиск по новостям"
+      >
+      <select class="qb5-filter" id="qb5-news-filter" aria-label="Категория новостей">
+        ${QB_NEWS_CATEGORIES.map(category => `
+          <option value="${category}" ${qbNewsCategory === category ? "selected" : ""}>${category}</option>
+        `).join("")}
+      </select>
+    </div>
+
+    <div class="qb5-meta" style="margin-bottom:16px">
+      <span>ЛЕНТА QAZAQ BUSINESS</span>
+      <span>Материалов: ${filtered.length}</span>
+    </div>
+
+    <div class="qb5-news-grid">
+      ${filtered.map(item => `
+        <article class="qb5-news-card">
+          <div class="qb5-meta">
+            <span>${item.date}</span>
+            <span class="qb5-tag">${item.tag}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.summary}</p>
+          <button class="qb5-read" data-news-id="${item.id}">
+            Читать материал →
+          </button>
+        </article>
+      `).join("")}
+    </div>
+
+    ${filtered.length === 0 ? `<div class="qb5-empty">По вашему запросу ничего не найдено.</div>` : ""}
+    <div class="qb5-note">
+      <strong>Редакционная пометка.</strong>
+      Это подборка отдельных материалов за декабрь 2026 года, а не автоматическая новостная лента. Даты и содержание следует сверять с публикациями источников.
+    </div>
+  `;
+
+  const search = mount.querySelector("#qb5-news-search");
+  const filter = mount.querySelector("#qb5-news-filter");
+
+  search.addEventListener("input", event => {
+    qbNewsSearch = event.target.value;
+    const position = event.target.selectionStart;
+    qbRenderNews();
+    const nextSearch = mount.querySelector("#qb5-news-search");
+    nextSearch.focus();
+    nextSearch.setSelectionRange(position, position);
+  });
+
+  filter.addEventListener("change", event => {
+    qbNewsCategory = event.target.value;
+    qbRenderNews();
+  });
+
+  mount.querySelectorAll("[data-news-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      qbOpenNews(Number(button.dataset.newsId));
+    });
+  });
+}
+
+// ==========================================
+// АНАЛИТИКА
+// ==========================================
+
+const QB_INDICATORS = [
+  {
+    title: "Рост ВВП",
+    value: "4,6%",
+    period: "Прогноз на 2026 год",
+    description: "Оценка Азиатского банка развития от 9 декабря 2026 года. Предыдущий прогноз составлял 4,8%. Это прогноз, а не окончательный результат."
+  },
+  {
+    title: "Рост ВВП",
+    value: "4,8%",
+    period: "Прогноз на 2027 год",
+    description: "АБР повысил прогноз на 2027 год с 4,5% до 4,8%, ожидая усиления инвестиционной активности и восстановления внутреннего спроса."
+  },
+  {
+    title: "Ненефтяные отрасли",
+    value: "5,4%",
+    period: "Оценка роста",
+    description: "В обзоре АБР приводится оценка роста ненефтяных секторов Казахстана. Это помогает увидеть динамику за пределами нефтедобычи."
+  },
+  {
+    title: "Экономика",
+    value: "4,2%",
+    period: "Январь — сентябрь 2026",
+    description: "Предварительная оценка роста экономики за первые девять месяцев 2026 года, приведённая в материале Qazinform со ссылкой на обзор АБР."
+  }
+];
+
+const QB_ANALYTICS_TOPICS = [
+  {
+    title: "Инфляция",
+    text: "Показывает, насколько в среднем меняются цены на товары и услуги. Для бизнеса инфляция влияет на себестоимость, зарплаты, закупки и покупательную способность клиентов.",
+    question: "Что анализировать: годовую и месячную инфляцию, цены на сырьё и динамику расходов."
+  },
+  {
+    title: "Валютный курс",
+    text: "Изменение курса тенге влияет на стоимость импортного оборудования, комплектующих, сырья и зарубежных услуг.",
+    question: "Что анализировать: курс тенге, валюту контрактов и долю импортных затрат."
+  },
+  {
+    title: "Производительность труда",
+    text: "Показывает, сколько продукции или услуг создаётся за определённое рабочее время. Рост производительности помогает компании повышать эффективность.",
+    question: "Что анализировать: выпуск на одного сотрудника, затраты времени и качество продукции."
+  },
+  {
+    title: "Инвестиции",
+    text: "Инвестиции направляются на развитие производства, инфраструктуры, технологий и новых предприятий.",
+    question: "Что анализировать: объём вложений, отрасли, регионы и фактически запущенные проекты."
+  },
+  {
+    title: "Экспорт и импорт",
+    text: "Экспорт — товары и услуги, продаваемые за рубеж. Импорт — товары и услуги, приобретаемые за рубежом.",
+    question: "Что анализировать: структуру торговли, направления поставок и зависимость от отдельных рынков."
+  },
+  {
+    title: "Государственный бюджет",
+    text: "Отражает доходы и расходы государства. Бюджетные решения могут влиять на инфраструктуру, образование, поддержку отраслей и государственные закупки.",
+    question: "Что анализировать: доходы, расходы, дефицит и исполнение бюджета."
+  }
+];
+
+const QB_DATA_SOURCES = [
+  {
+    name: "Бюро национальной статистики",
+    description: "Статистика по населению, ценам, промышленности, торговле и другим показателям.",
+    url: "https://stat.gov.kz/"
+  },
+  {
+    name: "Национальный Банк Казахстана",
+    description: "Денежно-кредитная политика, инфляция, валютный рынок и финансовая статистика.",
+    url: "https://nationalbank.kz/"
+  },
+  {
+    name: "KASE",
+    description: "Фондовый рынок, биржевые инструменты, торги и информация об эмитентах.",
+    url: "https://kase.kz/"
+  },
+  {
+    name: "Официальный портал государственных органов",
+    description: "Государственные решения, документы, программы и официальные сообщения.",
+    url: "https://www.gov.kz/"
+  }
+];
+
+function qbRenderAnalytics() {
+  const mount = qbAnalyticsMount();
+  if (!mount) return;
+
+  mount.innerHTML = `
+    <div class="qb5-meta">
+      <span>ЭКОНОМИЧЕСКИЙ ОБЗОР</span>
+      <span>Декабрь 2026</span>
+    </div>
+
+    <h3 style="margin-top:24px">Показатели экономики Казахстана</h3>
+    <p style="color:#aaa;line-height:1.7">
+      Подборка показателей из опубликованного 9 декабря обзора Азиатского банка развития.
+      Прогнозные значения не следует воспринимать как окончательные итоги года.
+    </p>
+
+    <div class="qb5-indicator-grid">
+      ${QB_INDICATORS.map(item => `
+        <article class="qb5-indicator">
+          <small>${item.title}</small>
+          <h3>${item.value}</h3>
+          <strong>${item.period}</strong>
+          <p>${item.description}</p>
+        </article>
+      `).join("")}
+    </div>
+
+    <div class="qb5-note">
+      <strong>Источник показателей:</strong>
+      <a href="https://qazinform.com/news/adb-revises-kazakhstans-growth-outlook-for-2026-upgrades-2027-forecast-2a22a1"
+         target="_blank" rel="noopener noreferrer" style="color:#d6b875">
+        Qazinform — обзор прогноза Азиатского банка развития от 9 декабря 2026 года.
+      </a>
+      Значения относятся к указанным периодам и методологии источника.
+    </div>
+
+    <h3 style="margin-top:34px">Что важно отслеживать предпринимателю</h3>
+    <div class="qb5-indicator-grid">
+      ${QB_ANALYTICS_TOPICS.map(item => `
+        <article class="qb5-indicator">
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+          <p><strong>${item.question}</strong></p>
+        </article>
+      `).join("")}
+    </div>
+
+    <h3 style="margin-top:34px">Где брать достоверные данные</h3>
+    <p style="color:#aaa;line-height:1.7">
+      Для собственных исследований и деловых решений используйте первичные источники,
+      проверяйте дату публикации и методологию расчёта.
+    </p>
+
+    <div class="qb5-source-list">
+      ${QB_DATA_SOURCES.map(source => `
+        <a class="qb5-source" href="${source.url}" target="_blank" rel="noopener noreferrer">
+          <strong>${source.name} ↗</strong>
+          <span>${source.description}</span>
+        </a>
+      `).join("")}
+    </div>
+
+    <div class="qb5-note">
+      <strong>Важно:</strong> этот раздел не является инвестиционной рекомендацией.
+      Показатели и прогнозы нужно обновлять по мере выхода новых официальных данных.
+    </div>
+  `;
+}
+
+// ==========================================
+// ЗАПУСК ЧАСТИ 5
+// ==========================================
+
+function initQazaqBusinessPart5() {
+  qbAddStyles();
+  qbRenderNews();
+  qbRenderAnalytics();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initQazaqBusinessPart5);
+} else {
+  initQazaqBusinessPart5();
+}
+
+// ==========================================
+// QAZAQ BUSINESS — ЧАСТЬ 6
+// ФИНАЛЬНАЯ ИНТЕГРАЦИЯ
+// ==========================================
+
+(function () {
+  "use strict";
+
+  const QB_FINAL_STYLE = `
+    #qb-global-search {
+      width: 100%;
+      max-width: 520px;
+      padding: 13px 16px;
+      margin: 12px 0;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.16);
+      color: #fff;
+      border-radius: 3px;
+      font: inherit;
+      outline: none;
+    }
+
+    #qb-global-search:focus {
+      border-color: #c9a45c;
+    }
+
+    #qb-global-results {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 25px;
+    }
+
+    .qb-global-result {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      text-align: left;
+      color: inherit;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.12);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .qb-global-result:hover {
+      border-color: #c9a45c;
+    }
+
+    .qb-global-result small {
+      display: block;
+      margin-bottom: 5px;
+      color: #d6b875;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #qb-back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(214,184,117,.6);
+      border-radius: 50%;
+      background: #171717;
+      color: #d6b875;
+      font-size: 22px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: .2s;
+    }
+
+    #qb-back-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .qb-footer-note {
+      margin-top: 18px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media(max-width:600px) {
+      #qb-back-top {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+  `;
+
+  function addFinalStyles() {
+    if (document.getElementById("qb-final-styles")) return;
+
+    const style = document.createElement("style");
+    style.id = "qb-final-styles";
+    style.textContent = QB_FINAL_STYLE;
+    document.head.appendChild(style);
+  }
+
+  // ------------------------------------------
+  // ГЛОБАЛЬНЫЙ ПОИСК
+  // ------------------------------------------
+
+  function getSearchableItems() {
+    const items = [];
+
+    if (Array.isArray(window.JOURNAL)) {
+      window.JOURNAL.forEach((item, index) => {
+        items.push({
+          type: "Журнал",
+          title: item.title || item.name || "Материал журнала",
+          description: item.summary || item.description || "",
+          action: () => {
+            if (typeof window.openJournalArticle === "function") {
+              window.openJournalArticle(index);
+            }
+          }
+        });
+      });
+    }
+
+    if (Array.isArray(window.TERMS)) {
+      window.TERMS.forEach(item => {
+        items.push({
+          type: "Словарь",
+          title: item.term || item.title || "",
+          description: item.definition || item.description || "",
+          action: () => {
+            if (typeof window.openTerm === "function") {
+              window.openTerm(item.term || item.title);
+            }
+          }
+        });
+      });
+    }
+
+    if (Array.isArray(window.PEOPLE)) {
+      window.PEOPLE.forEach((item, index) => {
+        items.push({
+          type: "Предприниматели",
+          title: item.name || item.title || "",
+          description: item.description || item.bio || "",
+          action: () => {
+            if (typeof window.openPerson === "function") {
+              window.openPerson(index);
+            }
+          }
+        });
+      });
+    }
+
+    if (Array.isArray(window.QB_NEWS)) {
+      window.QB_NEWS.forEach(item => {
+        items.push({
+          type: "Новости",
+          title: item.title,
+          description: item.summary,
+          action: () => {
+            if (typeof window.qbOpenNews === "function") {
+              window.qbOpenNews(item.id);
+            }
+          }
+        });
+      });
+    }
+
+    return items;
+  }
+
+  function addGlobalSearch() {
+    const about = document.getElementById("about");
+    const target = document.getElementById("journal") || about;
+
+    if (!target || document.getElementById("qb-global-search")) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "qb-global-search-wrap";
+    wrapper.style.margin = "24px 0";
+
+    wrapper.innerHTML = `
+      <label for="qb-global-search" style="display:block;color:#d6b875;font-size:12px;letter-spacing:1px">
+        ПОИСК ПО QAZAQ BUSINESS
+      </label>
+      <input
+        id="qb-global-search"
+        type="search"
+        placeholder="Найти статью, термин, предпринимателя..."
+        autocomplete="off"
+      >
+      <div id="qb-global-results" aria-live="polite"></div>
+    `;
+
+    target.insertBefore(wrapper, target.firstChild);
+
+    const input = wrapper.querySelector("#qb-global-search");
+    const results = wrapper.querySelector("#qb-global-results");
+
+    input.addEventListener("input", () => {
+      const query = input.value.toLowerCase().trim();
+      results.innerHTML = "";
+
+      if (query.length < 2) return;
+
+      const found = getSearchableItems()
+        .filter(item =>
+          `${item.title} ${item.description} ${item.type}`
+            .toLowerCase()
+            .includes(query)
+        )
+        .slice(0, 12);
+
+      if (!found.length) {
+        results.textContent = "Ничего не найдено.";
+        return;
+      }
+
+      found.forEach(item => {
+        const button = document.createElement("button");
+        button.className = "qb-global-result";
+
+        const label = document.createElement("small");
+        label.textContent = item.type;
+
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+
+        button.append(label, title);
+        button.addEventListener("click", item.action);
+        results.appendChild(button);
+      });
+    });
+  }
+
+  // ------------------------------------------
+  // КНОПКА НАВЕРХ
+  // ------------------------------------------
+
+  function addBackToTop() {
+    if (document.getElementById("qb-back-top")) return;
+
+    const button = document.createElement("button");
+    button.id = "qb-back-top";
+    button.type = "button";
+    button.textContent = "↑";
+    button.setAttribute("aria-label", "Вернуться наверх");
+
+    button.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    document.body.appendChild(button);
+
+    window.addEventListener("scroll", () => {
+      button.classList.toggle("visible", window.scrollY > 450);
+    }, { passive: true });
+  }
+
+  // ------------------------------------------
+  // ПРОВЕРКА СТРУКТУРЫ
+  // ------------------------------------------
+
+  function runChecks() {
+    const requiredSections = [
+      "journal",
+      "news",
+      "analytics",
+      "dictionary",
+      "people",
+      "about"
+    ];
+
+    const missing = requiredSections.filter(id =>
+      !document.getElementById(id)
+    );
+
+    if (missing.length) {
+      console.warn(
+        "QAZAQ BUSINESS: отсутствуют секции:",
+        missing.join(", ")
+      );
+    }
+
+    const requiredFunctions = [
+      "renderJournal",
+      "renderDictionary",
+      "renderPeople"
+    ];
+
+    const unavailable = requiredFunctions.filter(name =>
+      typeof window[name] !== "function"
+    );
+
+    if (unavailable.length) {
+      console.warn(
+        "QAZAQ BUSINESS: не найдены функции:",
+        unavailable.join(", ")
+      );
+    }
+
+    console.info("QAZAQ BUSINESS: финальная интеграция запущена.");
+  }
+
+  // ------------------------------------------
+  // ОБНОВЛЕНИЕ ГОДА
+  // ------------------------------------------
+
+  function updateFooterYear() {
+    document.querySelectorAll("[data-current-year]").forEach(element => {
+      element.textContent = new Date().getFullYear();
+    });
+  }
+
+  // ------------------------------------------
+  // ЗАПУСК
+  // ------------------------------------------
+
+  function initFinal() {
+    addFinalStyles();
+    addGlobalSearch();
+    addBackToTop();
+    updateFooterYear();
+    runChecks();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFinal);
+  } else {
+    initFinal();
+  }
+
+})();
 
 </script>
+
 </body>
 </html>
-
-
 
