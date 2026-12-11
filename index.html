@@ -1,0 +1,1167 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>QAZAQ BUSINESS — Деловой журнал Казахстана</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#101010;
+  --surface:#181818;
+  --surface2:#202020;
+  --text:#f4f1e9;
+  --muted:#99958c;
+  --gold:#c4a36a;
+  --line:#303030;
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,90%);margin:auto}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+}
+header{
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(16,16,16,.96);
+  backdrop-filter:blur(15px);
+}
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-family:var(--serif);
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.logo span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:24px}
+.nav-link{
+  color:var(--muted);
+  font-size:13px;
+  transition:.2s;
+}
+.nav-link:hover{color:var(--gold)}
+.lang-btn{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:8px 13px;
+  border-radius:2px;
+  font-size:12px;
+}
+.hero{
+  padding:90px 0 75px;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:50px;
+  align-items:center;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(42px,7vw,82px);
+  line-height:1.05;
+  font-weight:600;
+  margin:22px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero-description{
+  color:#aaa69e;
+  max-width:570px;
+  font-size:16px;
+  line-height:1.9;
+}
+.hero-note{
+  border-left:2px solid var(--gold);
+  padding:22px 25px;
+  background:var(--surface);
+}
+.hero-note strong{
+  font-family:var(--serif);
+  font-size:25px;
+  display:block;
+  margin-bottom:12px;
+}
+.hero-note p{color:var(--muted);font-size:13px}
+.hero-stat{
+  display:flex;
+  gap:30px;
+  margin-top:35px;
+}
+.stat strong{
+  display:block;
+  font-family:var(--serif);
+  font-size:28px;
+  color:var(--gold);
+}
+.stat span{font-size:11px;color:var(--muted)}
+.section{padding:65px 0}
+.section-heading{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:30px;
+}
+.section-heading h2{
+  font-family:var(--serif);
+  font-size:clamp(30px,4vw,43px);
+  font-weight:500;
+}
+.section-heading p{color:var(--muted);font-size:13px}
+.archive-tools{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.search-box,.year-select{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:12px 15px;
+  outline:none;
+  border-radius:2px;
+}
+.search-box{flex:1;min-width:200px}
+.search-box:focus,.year-select:focus{border-color:var(--gold)}
+.year-select option{background:var(--surface)}
+.month-tabs{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:15px;
+  margin-bottom:25px;
+}
+.month-tab{
+  flex-shrink:0;
+  background:var(--surface);
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:10px 17px;
+  font-size:12px;
+}
+.month-tab.active{
+  background:var(--gold);
+  color:#17130d;
+  border-color:var(--gold);
+}
+.month-title{
+  font-family:var(--serif);
+  font-size:30px;
+  margin-bottom:20px;
+}
+.week-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.issue-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  transition:.25s;
+  overflow:hidden;
+}
+.issue-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+.cover{
+  min-height:245px;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(196,163,106,.23),transparent 35%),
+    linear-gradient(135deg,#29251e,#111);
+}
+.cover:after{
+  content:"";
+  position:absolute;
+  width:210px;height:210px;
+  border:1px solid rgba(196,163,106,.3);
+  border-radius:50%;
+  right:-50px;bottom:-100px;
+  box-shadow:0 0 0 20px rgba(196,163,106,.04),
+             0 0 0 40px rgba(196,163,106,.03);
+}
+.cover-top{
+  display:flex;
+  justify-content:space-between;
+  position:relative;
+  z-index:1;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+.cover h3{
+  font-family:var(--serif);
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.1;
+  max-width:430px;
+  position:relative;
+  z-index:1;
+}
+.cover-bottom{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#aaa;
+  position:relative;
+  z-index:1;
+}
+.issue-info{padding:20px}
+.issue-info h4{font-family:var(--serif);font-size:21px;margin-bottom:7px}
+.issue-info p{font-size:12px;color:var(--muted)}
+.issue-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:17px;
+}
+.issue-meta span{font-size:11px;color:var(--muted)}
+.open-btn{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:9px 14px;
+  font-size:11px;
+  transition:.2s;
+}
+.open-btn:hover{background:var(--gold);color:#111}
+.empty-state{
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--surface);
+  grid-column:1/-1;
+}
+.about{
+  background:#171715;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+}
+.about h2{
+  font-family:var(--serif);
+  font-size:42px;
+  line-height:1.2;
+  margin:15px 0;
+}
+.about p{color:var(--muted);font-size:14px;line-height:1.9}
+.about-points{display:grid;gap:15px}
+.about-point{
+  padding:18px;
+  background:var(--surface);
+  border-left:2px solid var(--gold);
+}
+.about-point strong{display:block;margin-bottom:5px}
+.about-point span{font-size:12px;color:var(--muted)}
+footer{padding:45px 0}
+.footer-grid{
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.footer-logo{font-family:var(--serif);font-size:25px}
+.footer-text{color:var(--muted);font-size:12px;margin-top:8px}
+.footer-contact{font-size:13px;color:var(--gold)}
+.copyright{
+  border-top:1px solid var(--line);
+  margin-top:35px;
+  padding-top:20px;
+  color:#777;
+  font-size:11px;
+}
+
+/* Журнал */
+.viewer{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#101010;
+  overflow-y:auto;
+}
+.viewer.active{display:block}
+.viewer-nav{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:rgba(16,16,16,.97);
+  border-bottom:1px solid var(--line);
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.viewer-close{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:9px 15px;
+  font-size:12px;
+}
+.viewer-content{width:min(850px,90%);margin:45px auto 90px}
+.magazine-cover{
+  min-height:430px;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:
+    radial-gradient(circle at 75% 35%,rgba(196,163,106,.27),transparent 35%),
+    linear-gradient(140deg,#30291d,#101010 70%);
+  border:1px solid #51432c;
+}
+.magazine-cover .brand{
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:13px;
+}
+.magazine-cover h1{
+  font-family:var(--serif);
+  font-size:clamp(40px,7vw,72px);
+  line-height:1.05;
+  max-width:650px;
+}
+.magazine-cover .cover-subtitle{
+  color:#c5b99f;
+  font-size:14px;
+  max-width:450px;
+}
+.magazine-cover .cover-date{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+}
+.contents{
+  margin:55px 0;
+  padding:30px;
+  background:var(--surface);
+}
+.contents h2,.article h2{
+  font-family:var(--serif);
+  font-size:32px;
+  font-weight:500;
+}
+.contents h2{margin-bottom:20px}
+.contents-item{
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font-size:13px;
+}
+.contents-item span:last-child{color:var(--gold)}
+.article{
+  padding:35px 0;
+  border-bottom:1px solid var(--line);
+}
+.article .category{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.article h2{font-size:clamp(27px,4vw,39px);margin:13px 0}
+.article .lead{
+  font-size:17px;
+  color:#c3bfb5;
+  margin:15px 0 20px;
+}
+.article p{
+  color:#aaa69e;
+  font-size:14px;
+  line-height:2;
+  margin:14px 0;
+}
+.article .source{
+  font-size:11px;
+  color:var(--gold);
+  margin-top:20px;
+}
+.article .source a{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.disclaimer{
+  margin-top:35px;
+  padding:20px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+@media(max-width:750px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .hero{padding:60px 0}
+  .hero-note{margin-top:5px}
+  .week-grid{grid-template-columns:1fr}
+  .nav-link{display:none}
+  .section{padding:48px 0}
+  .magazine-cover{min-height:350px;padding:25px}
+  .viewer-content{margin-top:25px}
+  .contents{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">QAZAQ<span> BUSINESS</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="#archive" data-i18n="navArchive">Архив</a>
+      <a class="nav-link" href="#about" data-i18n="navAbout">О журнале</a>
+      <a class="nav-link" href="#contacts" data-i18n="navContacts">Контакты</a>
+      <button class="lang-btn" onclick="toggleLanguage()" id="langButton">ҚАЗАҚША</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="heroEyebrow">Независимое деловое медиа</div>
+      <h1>Большие идеи<br>для большого<br><span>Казахстана.</span></h1>
+      <p class="hero-description" data-i18n="heroDescription">
+        Экономика, предпринимательство, технологии и люди,
+        которые формируют будущее страны. Читайте главное
+        о деловой жизни Казахстана.
+      </p>
+      <div class="hero-stat">
+        <div class="stat"><strong>01</strong><span data-i18n="stat1">Единое пространство</span></div>
+        <div class="stat"><strong>02</strong><span data-i18n="stat2">Два языка</span></div>
+        <div class="stat"><strong>04</strong><span data-i18n="stat3">Выпуска в месяц</span></div>
+      </div>
+    </div>
+    <div class="hero-note">
+      <div class="eyebrow" data-i18n="heroNoteLabel">Наша миссия</div>
+      <strong data-i18n="heroNoteTitle">Понимать экономику. Видеть возможности.</strong>
+      <p data-i18n="heroNoteText">
+        Мы собираем важные темы, объясняем сложные процессы
+        и рассказываем о развитии бизнеса в Казахстане.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="archive">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow" data-i18n="archiveEyebrow">Все выпуски</div>
+        <h2 data-i18n="archiveTitle">Архив журналов</h2>
+      </div>
+      <p data-i18n="archiveSubtitle">Выберите месяц и откройте выпуск</p>
+    </div>
+
+    <div class="archive-tools">
+      <input class="search-box" id="searchInput" type="search"
+        placeholder="Поиск по журналам..." oninput="renderIssues()">
+      <select class="year-select" id="yearSelect" onchange="renderMonths()">
+        <option value="2026">2026</option>
+        <option value="2027">2027</option>
+      </select>
+    </div>
+
+    <div class="month-tabs" id="monthTabs"></div>
+    <h3 class="month-title" id="monthTitle"></h3>
+    <div class="week-grid" id="issueGrid"></div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow" data-i18n="aboutEyebrow">О проекте</div>
+      <h2 data-i18n="aboutTitle">Бизнес — это больше, чем цифры.</h2>
+      <p data-i18n="aboutText">
+        QAZAQ BUSINESS — цифровое деловое издание о Казахстане.
+        Наша задача — сделать информацию о бизнесе, экономике
+        и технологиях доступной, понятной и интересной.
+        Мы стремимся создать пространство, где читатель
+        может следить за изменениями и находить новые идеи.
+      </p>
+    </div>
+    <div class="about-points">
+      <div class="about-point">
+        <strong data-i18n="point1Title">Экономика</strong>
+        <span data-i18n="point1Text">Финансы, рынки, инвестиции и экономические процессы.</span>
+      </div>
+      <div class="about-point">
+        <strong data-i18n="point2Title">Предпринимательство</strong>
+        <span data-i18n="point2Text">Компании, стартапы, бизнес-модели и новые возможности.</span>
+      </div>
+      <div class="about-point">
+        <strong data-i18n="point3Title">Технологии</strong>
+        <span data-i18n="point3Text">Искусственный интеллект, цифровизация и инновации.</span>
+      </div>
+      <div class="about-point">
+        <strong data-i18n="point4Title">Люди</strong>
+        <span data-i18n="point4Text">Истории предпринимателей и лидеров изменений.</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contacts">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">QAZAQ <span class="gold">BUSINESS</span></div>
+        <p class="footer-text" data-i18n="footerText">Деловое медиа о Казахстане.</p>
+      </div>
+      <div>
+        <div class="eyebrow" data-i18n="editorial">Редакция</div>
+        <a class="footer-contact" href="mailto:qazaq.business@inbox.ru">
+          qazaq.business@inbox.ru
+        </a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 QAZAQ BUSINESS. <span data-i18n="copyright">Все права защищены.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Окно просмотра журнала -->
+<div class="viewer" id="viewer">
+  <div class="viewer-nav">
+    <div class="logo">QAZAQ<span> BUSINESS</span></div>
+    <button class="viewer-close" onclick="closeMagazine()" data-i18n="closeButton">← Назад к архиву</button>
+  </div>
+  <div class="viewer-content" id="viewerContent"></div>
+</div>
+
+<script>
+// =====================================================
+// ЯЗЫКИ И ИНТЕРФЕЙС
+// =====================================================
+
+let currentLanguage = "ru";
+let selectedMonth = 10;
+
+const translations = {
+  ru:{
+    navArchive:"Архив",navAbout:"О журнале",navContacts:"Контакты",
+    heroEyebrow:"Независимое деловое медиа",
+    heroDescription:"Экономика, предпринимательство, технологии и люди, которые формируют будущее страны. Читайте главное о деловой жизни Казахстана.",
+    stat1:"Единое пространство",stat2:"Два языка",stat3:"Выпуска в месяц",
+    heroNoteLabel:"Наша миссия",
+    heroNoteTitle:"Понимать экономику. Видеть возможности.",
+    heroNoteText:"Мы собираем важные темы, объясняем сложные процессы и рассказываем о развитии бизнеса в Казахстане.",
+    archiveEyebrow:"Все выпуски",archiveTitle:"Архив журналов",
+    archiveSubtitle:"Выберите месяц и откройте выпуск",
+    aboutEyebrow:"О проекте",aboutTitle:"Бизнес — это больше, чем цифры.",
+    aboutText:"QAZAQ BUSINESS — цифровое деловое издание о Казахстане. Наша задача — сделать информацию о бизнесе, экономике и технологиях доступной, понятной и интересной. Мы стремимся создать пространство, где читатель может следить за изменениями и находить новые идеи.",
+    point1Title:"Экономика",point1Text:"Финансы, рынки, инвестиции и экономические процессы.",
+    point2Title:"Предпринимательство",point2Text:"Компании, стартапы, бизнес-модели и новые возможности.",
+    point3Title:"Технологии",point3Text:"Искусственный интеллект, цифровизация и инновации.",
+    point4Title:"Люди",point4Text:"Истории предпринимателей и лидеров изменений.",
+    footerText:"Деловое медиа о Казахстане.",editorial:"Редакция",
+    copyright:"Все права защищены.",closeButton:"← Назад к архиву",
+    search:"Поиск по журналам...",open:"Читать выпуск",
+    contents:"Содержание",week:"Неделя",noResults:"Выпуски не найдены.",
+    source:"Материалы для дополнительного ознакомления",
+    disclaimer:"Редакционная информация: материалы демонстрационных выпусков предназначены для представления формата журнала. Перед публикацией новостей необходимо проверять даты, цифры, цитаты и факты по первичным источникам. Упоминание компаний или организаций не означает подтверждения обвинений или нарушений."
+  },
+  kz:{
+    navArchive:"Мұрағат",navAbout:"Журнал туралы",navContacts:"Байланыс",
+    heroEyebrow:"Тәуелсіз іскерлік медиа",
+    heroDescription:"Ел болашағын қалыптастыратын экономика, кәсіпкерлік, технологиялар және адамдар. Қазақстанның іскерлік өмірі туралы маңызды ақпарат.",
+    stat1:"Біртұтас кеңістік",stat2:"Екі тіл",stat3:"Айына 4 шығарылым",
+    heroNoteLabel:"Біздің миссиямыз",
+    heroNoteTitle:"Экономиканы түсіну. Мүмкіндіктерді көру.",
+    heroNoteText:"Біз маңызды тақырыптарды жинақтап, күрделі үдерістерді түсіндіреміз және Қазақстандағы бизнестің дамуы туралы баяндаймыз.",
+    archiveEyebrow:"Барлық шығарылымдар",archiveTitle:"Журнал мұрағаты",
+    archiveSubtitle:"Айды таңдап, шығарылымды ашыңыз",
+    aboutEyebrow:"Жоба туралы",aboutTitle:"Бизнес — тек сандар ғана емес.",
+    aboutText:"QAZAQ BUSINESS — Қазақстан туралы цифрлық іскерлік басылым. Біздің мақсатымыз — бизнес, экономика және технологиялар туралы ақпаратты қолжетімді, түсінікті әрі қызықты ету. Оқырман өзгерістерді бақылап, жаңа идеялар таба алатын кеңістік құруға ұмтыламыз.",
+    point1Title:"Экономика",point1Text:"Қаржы, нарықтар, инвестициялар және экономикалық үдерістер.",
+    point2Title:"Кәсіпкерлік",point2Text:"Компаниялар, стартаптар, бизнес-модельдер және жаңа мүмкіндіктер.",
+    point3Title:"Технологиялар",point3Text:"Жасанды интеллект, цифрландыру және инновациялар.",
+    point4Title:"Адамдар",point4Text:"Кәсіпкерлер мен өзгеріс көшбасшыларының оқиғалары.",
+    footerText:"Қазақстан туралы іскерлік медиа.",editorial:"Редакция",
+    copyright:"Барлық құқықтар қорғалған.",closeButton:"← Мұрағатқа оралу",
+    search:"Журналдарды іздеу...",open:"Шығарылымды оқу",
+    contents:"Мазмұны",week:"Апта",noResults:"Шығарылымдар табылмады.",
+    source:"Қосымша ақпарат көздері",
+    disclaimer:"Редакциялық ақпарат: демонстрациялық шығарылым материалдары журнал форматын көрсетуге арналған. Жаңалықтарды жарияламас бұрын күндерді, сандарды, дәйексөздер мен фактілерді бастапқы дереккөздер арқылы тексеру қажет. Компаниялар мен ұйымдардың аталуы айыптаулардың немесе заңбұзушылықтардың расталғанын білдірмейді."
+  }
+};
+
+function toggleLanguage(){
+  currentLanguage = currentLanguage === "ru" ? "kz" : "ru";
+  document.documentElement.lang = currentLanguage;
+  document.getElementById("langButton").textContent =
+    currentLanguage === "ru" ? "ҚАЗАҚША" : "РУССКИЙ";
+  applyTranslations();
+  renderMonths();
+}
+
+function applyTranslations(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.dataset.i18n;
+    if(translations[currentLanguage][key]){
+      el.textContent=translations[currentLanguage][key];
+    }
+  });
+  document.getElementById("searchInput").placeholder =
+    translations[currentLanguage].search;
+}
+
+// =====================================================
+// ДАННЫЕ ЖУРНАЛОВ
+// Добавляйте новые выпуски в массив MAGAZINES.
+// =====================================================
+
+const MAGAZINES = [
+{
+  id:"2026-11-01",year:2026,month:10,week:1,
+  date:"1–7 ноября 2026",
+  title:{
+    ru:"Экономика на новом этапе",
+    kz:"Экономиканың жаңа кезеңі"
+  },
+  subtitle:{
+    ru:"Как меняется деловая среда Казахстана",
+    kz:"Қазақстанның іскерлік ортасы қалай өзгеруде"
+  },
+  description:{
+    ru:"Главные экономические тенденции и новые вызовы.",
+    kz:"Негізгі экономикалық үрдістер мен жаңа сын-қатерлер."
+  },
+  articles:[
+    {
+      category:{ru:"ЭКОНОМИКА",kz:"ЭКОНОМИКА"},
+      title:{
+        ru:"Инфляция: почему цены остаются в центре внимания",
+        kz:"Инфляция: баға неге басты назарда?"
+      },
+      lead:{
+        ru:"Изменение цен влияет не только на семейные бюджеты, но и на решения бизнеса, банков и государства.",
+        kz:"Бағаның өзгеруі отбасылық бюджетке ғана емес, бизнеске, банктерге және мемлекетке де әсер етеді."
+      },
+      paragraphs:{
+        ru:[
+          "Инфляция остаётся одним из ключевых показателей экономического состояния страны. Рост стоимости товаров и услуг влияет на покупательную способность населения, расходы компаний и планы инвесторов.",
+          "Для предпринимателей высокая инфляция означает необходимость чаще пересматривать себестоимость, условия поставок и цены. Особенно чувствительными становятся компании, зависящие от импортного сырья и оборудования.",
+          "Важную роль в стабилизации цен играет денежно-кредитная политика. Однако на стоимость товаров влияют также логистика, конкуренция, урожайность и внешние экономические условия."
+        ],
+        kz:[
+          "Инфляция елдің экономикалық жағдайын көрсететін негізгі көрсеткіштердің бірі болып қала береді. Тауарлар мен қызметтер бағасының өсуі халықтың сатып алу қабілетіне, компаниялардың шығындарына және инвесторлардың жоспарларына әсер етеді.",
+          "Кәсіпкерлер үшін жоғары инфляция өзіндік құнды, жеткізу шарттарын және бағаларды жиі қайта қарауды білдіреді. Әсіресе импорттық шикізат пен жабдыққа тәуелді компаниялар үшін бұл маңызды.",
+          "Бағаны тұрақтандыруда ақша-несие саясаты маңызды рөл атқарады. Сонымен қатар тауар құнына логистика, бәсекелестік, өнімділік және сыртқы экономикалық жағдайлар әсер етеді."
+        ]
+      },
+      sources:[
+        {name:"Национальный Банк Казахстана",url:"https://nationalbank.kz/"},
+        {name:"Бюро национальной статистики",url:"https://stat.gov.kz/"}
+      ]
+    },
+    {
+      category:{ru:"БИЗНЕС",kz:"БИЗНЕС"},
+      title:{
+        ru:"Kaspi, Magnum и новая конкуренция за покупателя",
+        kz:"Kaspi, Magnum және тұтынушы үшін жаңа бәсеке"
+      },
+      lead:{
+        ru:"Цифровые сервисы и розничная торговля всё сильнее пересекаются в борьбе за внимание клиентов.",
+        kz:"Цифрлық сервистер мен бөлшек сауда тұтынушылардың назарын аудару үшін барған сайын бәсекелесіп келеді."
+      },
+      paragraphs:{
+        ru:[
+          "Казахстанский рынок торговли меняется под влиянием электронной коммерции, мобильных платежей и доставки. Покупатель всё чаще ожидает не просто товар, а удобный цифровой опыт.",
+          "Для крупных компаний конкуренция уже не ограничивается ценой. Значение приобретают скорость доставки, программы лояльности, качество сервиса и персональные предложения.",
+          "Малому бизнесу приходится искать собственные преимущества: специализацию, локальность, качество обслуживания и более тесную связь с клиентом."
+        ],
+        kz:[
+          "Қазақстанның сауда нарығы электрондық коммерция, мобильді төлемдер және жеткізу қызметтерінің ықпалымен өзгеріп келеді. Тұтынушы тауармен қатар ыңғайлы цифрлық тәжірибені де күтеді.",
+          "Ірі компаниялар үшін бәсеке енді тек бағамен шектелмейді. Жеткізу жылдамдығы, адалдық бағдарламалары, қызмет сапасы және жеке ұсыныстар маңызды бола бастады.",
+          "Шағын бизнес өз артықшылықтарын іздеуге мәжбүр: мамандану, жергілікті ерекшелік, қызмет сапасы және клиентпен тығыз байланыс."
+        ]
+      },
+      sources:[
+        {name:"Kaspi.kz",url:"https://kaspi.kz/"},
+        {name:"Magnum",url:"https://magnum.kz/"}
+      ]
+    },
+    {
+      category:{ru:"ФИНАНСЫ",kz:"ҚАРЖЫ"},
+      title:{
+        ru:"Тенге и бизнес: как валютный курс влияет на компании",
+        kz:"Теңге және бизнес: валюта бағамы компанияларға қалай әсер етеді?"
+      },
+      lead:{
+        ru:"Валютные колебания становятся важным фактором для компаний, работающих с импортом и международными поставками.",
+        kz:"Валюта бағамының ауытқуы импортпен және халықаралық жеткізілімдермен жұмыс істейтін компаниялар үшін маңызды факторға айналды."
+      },
+      paragraphs:{
+        ru:[
+          "Курс тенге влияет на стоимость импортных товаров, оборудования, комплектующих и некоторых видов сырья. Поэтому изменение валютного курса может отражаться на себестоимости продукции.",
+          "Компании используют разные способы управления валютными рисками: диверсифицируют поставщиков, формируют финансовые резервы и планируют закупки заранее.",
+          "Для потребителя валютные изменения могут быть заметны через стоимость импортной техники, автомобилей, одежды и других товаров."
+        ],
+        kz:[
+          "Теңге бағамы импорттық тауарлардың, жабдықтардың, бөлшектер мен шикізаттың құнына әсер етеді. Сондықтан валюта бағамының өзгеруі өнімнің өзіндік құнына ықпал етуі мүмкін.",
+          "Компаниялар валюталық тәуекелдерді басқару үшін жеткізушілерді әртараптандырады, қаржылық резервтер қалыптастырады және сатып алуды алдын ала жоспарлайды.",
+          "Тұтынушылар валюта өзгерісін импорттық техника, автомобильдер, киім және басқа тауарлардың бағасынан байқауы мүмкін."
+        ]
+      },
+      sources:[
+        {name:"Национальный Банк Казахстана",url:"https://nationalbank.kz/"},
+        {name:"KASE",url:"https://kase.kz/"}
+      ]
+    }
+  ]
+},
+{
+  id:"2026-11-02",year:2026,month:10,week:2,
+  date:"8–14 ноября 2026",
+  title:{ru:"Власть, деньги и большие компании",kz:"Билік, қаржы және ірі компаниялар"},
+  subtitle:{ru:"Корпоративное управление и ответственность",kz:"Корпоративтік басқару және жауапкершілік"},
+  description:{ru:"Государственные активы, прозрачность и деловая репутация.",kz:"Мемлекеттік активтер, ашықтық және іскерлік бедел."},
+  articles:[
+    {
+      category:{ru:"КОРПОРАТИВНОЕ УПРАВЛЕНИЕ",kz:"КОРПОРАТИВТІК БАСҚАРУ"},
+      title:{ru:"Государственные компании: почему прозрачность важна",kz:"Мемлекеттік компаниялар: ашықтық неге маңызды?"},
+      lead:{ru:"Качество управления крупными организациями влияет на инвестиционный климат и доверие общества.",kz:"Ірі ұйымдарды басқару сапасы инвестициялық ахуал мен қоғам сеніміне әсер етеді."},
+      paragraphs:{
+        ru:[
+          "Государственные компании занимают заметное место в экономике Казахстана. Их деятельность связана с инфраструктурой, энергетикой, транспортом и другими стратегическими направлениями.",
+          "Для таких организаций особенно важны прозрачная отчётность, независимый аудит, эффективные советы директоров и понятные правила принятия решений.",
+          "Корпоративное управление помогает снижать риски, повышать эффективность использования ресурсов и укреплять доверие инвесторов."
+        ],
+        kz:[
+          "Мемлекеттік компаниялар Қазақстан экономикасында маңызды орын алады. Олардың қызметі инфрақұрылым, энергетика, көлік және басқа да стратегиялық салалармен байланысты.",
+          "Мұндай ұйымдар үшін ашық есептілік, тәуелсіз аудит, тиімді директорлар кеңесі және шешім қабылдаудың түсінікті ережелері ерекше маңызды.",
+          "Корпоративтік басқару тәуекелдерді азайтуға, ресурстарды тиімді пайдалануға және инвесторлардың сенімін нығайтуға көмектеседі."
+        ]
+      },
+      sources:[
+        {name:"Фонд «Самрук-Қазына»",url:"https://sk.kz/"},
+        {name:"Министерство финансов РК",url:"https://www.gov.kz/memleket/entities/minfin"}
+      ]
+    },
+    {
+      category:{ru:"ТРАНСПОРТ",kz:"КӨЛІК"},
+      title:{ru:"КТЖ и будущее транспортной инфраструктуры",kz:"ҚТЖ және көлік инфрақұрылымының болашағы"},
+      lead:{ru:"Железнодорожная сеть остаётся важнейшей частью логистической системы Казахстана.",kz:"Теміржол желісі Қазақстанның логистикалық жүйесінің маңызды бөлігі болып қала береді."},
+      paragraphs:{
+        ru:[
+          "Географическое положение Казахстана создаёт возможности для развития транзитных маршрутов между Азией и Европой. Железнодорожная инфраструктура играет в этом процессе ключевую роль.",
+          "Развитие отрасли требует инвестиций в обновление путей, подвижного состава, цифровые системы управления и пограничную инфраструктуру.",
+          "Для бизнеса важны предсказуемые сроки доставки, прозрачные тарифы и стабильность транспортных коридоров."
+        ],
+        kz:[
+          "Қазақстанның географиялық орналасуы Азия мен Еуропа арасындағы транзиттік бағыттарды дамытуға мүмкіндік береді. Бұл үдерісте теміржол инфрақұрылымы маңызды рөл атқарады.",
+          "Саланы дамыту үшін жолдарды, жылжымалы құрамды, цифрлық басқару жүйелерін және шекаралық инфрақұрылымды жаңартуға инвестиция қажет.",
+          "Бизнес үшін жеткізу мерзімдерінің болжамдылығы, тарифтердің ашықтығы және көлік дәліздерінің тұрақтылығы маңызды."
+        ]
+      },
+      sources:[
+        {name:"Қазақстан темір жолы",url:"https://railways.kz/"},
+        {name:"Министерство транспорта РК",url:"https://www.gov.kz/memleket/entities/transport"}
+      ]
+    },
+    {
+      category:{ru:"ИНВЕСТИЦИИ",kz:"ИНВЕСТИЦИЯ"},
+      title:{ru:"Почему инвесторам важны правила игры",kz:"Инвесторлар үшін тұрақты ережелер неге маңызды?"},
+      lead:{ru:"Предсказуемость законодательства и защита прав инвесторов формируют основу долгосрочных вложений.",kz:"Заңнаманың болжамдылығы мен инвесторлардың құқықтарын қорғау ұзақ мерзімді инвестициялардың негізін қалайды."},
+      paragraphs:{
+        ru:[
+          "Инвестор оценивает не только потенциальную прибыль, но и риски. Среди них — изменения законодательства, административные процедуры, доступ к инфраструктуре и защита собственности.",
+          "Понятные правила позволяют компаниям планировать проекты на годы вперёд. Это особенно важно для промышленности, энергетики и инфраструктуры.",
+          "Развитие инвестиционной среды требует постоянного диалога государства, бизнеса и профессионального сообщества."
+        ],
+        kz:[
+          "Инвестор тек ықтимал пайданы ғана емес, тәуекелдерді де бағалайды. Олардың қатарына заңнаманың өзгеруі, әкімшілік рәсімдер, инфрақұрылымға қолжетімділік және меншік құқығын қорғау жатады.",
+          "Түсінікті ережелер компанияларға жобаларды бірнеше жылға жоспарлауға мүмкіндік береді. Бұл өнеркәсіп, энергетика және инфрақұрылым үшін аса маңызды.",
+          "Инвестициялық ортаны дамыту мемлекет, бизнес және кәсіби қауымдастық арасындағы тұрақты диалогты қажет етеді."
+        ]
+      },
+      sources:[
+        {name:"Kazakh Invest",url:"https://invest.gov.kz/"},
+        {name:"Астана халықаралық қаржы орталығы",url:"https://aifc.kz/"}
+      ]
+    }
+  ]
+},
+{
+  id:"2026-11-03",year:2026,month:10,week:3,
+  date:"15–21 ноября 2026",
+  title:{ru:"Технологии и новый капитал",kz:"Технологиялар және жаңа капитал"},
+  subtitle:{ru:"Цифровая экономика Казахстана",kz:"Қазақстанның цифрлық экономикасы"},
+  description:{ru:"Искусственный интеллект, финтех и новые рынки.",kz:"Жасанды интеллект, финтех және жаңа нарықтар."},
+  articles:[
+    {
+      category:{ru:"ТЕХНОЛОГИИ",kz:"ТЕХНОЛОГИЯЛАР"},
+      title:{ru:"Искусственный интеллект меняет рынок труда",kz:"Жасанды интеллект еңбек нарығын өзгертуде"},
+      lead:{ru:"ИИ становится инструментом, который влияет на производительность компаний и требования к специалистам.",kz:"Жасанды интеллект компаниялардың өнімділігіне және мамандарға қойылатын талаптарға әсер ететін құралға айналуда."},
+      paragraphs:{
+        ru:[
+          "Искусственный интеллект постепенно входит в повседневную работу компаний. Его применяют для обработки информации, автоматизации повторяющихся задач, поддержки клиентов и анализа данных.",
+          "При этом технологии не отменяют необходимость человеческой экспертизы. Компании нуждаются в специалистах, которые умеют проверять результаты, понимать контекст и принимать ответственные решения.",
+          "Для Казахстана развитие цифровых навыков становится важным условием конкурентоспособности экономики."
+        ],
+        kz:[
+          "Жасанды интеллект компаниялардың күнделікті жұмысына біртіндеп еніп келеді. Ол ақпаратты өңдеу, қайталанатын тапсырмаларды автоматтандыру, клиенттерге қолдау көрсету және деректерді талдау үшін қолданылады.",
+          "Сонымен қатар технологиялар адамның кәсіби тәжірибесін алмастырмайды. Компанияларға нәтижелерді тексере алатын, мәнмәтінді түсінетін және жауапты шешім қабылдайтын мамандар қажет.",
+          "Қазақстан үшін цифрлық дағдыларды дамыту экономиканың бәсекеге қабілеттілігінің маңызды шартына айналуда."
+        ]
+      },
+      sources:[
+        {name:"Astana Hub",url:"https://astanahub.com/"},
+        {name:"Министерство искусственного интеллекта и цифрового развития РК",url:"https://www.gov.kz/"}
+      ]
+    },
+    {
+      category:{ru:"ФИНТЕХ",kz:"ФИНТЕХ"},
+      title:{ru:"Токенизация активов: новый этап финансовых рынков",kz:"Активтерді токенизациялау: қаржы нарықтарының жаңа кезеңі"},
+      lead:{ru:"Цифровые финансовые инструменты могут изменить способы учёта и обращения активов.",kz:"Цифрлық қаржы құралдары активтерді есепке алу және айналымға енгізу тәсілдерін өзгертуі мүмкін."},
+      paragraphs:{
+        ru:[
+          "Токенизация предполагает представление прав на актив в цифровой форме. В теории это может упростить учёт, передачу и дробное владение некоторыми активами.",
+          "Однако технология связана с вопросами регулирования, кибербезопасности, защиты инвесторов и юридического признания цифровых прав.",
+          "Для финансового рынка Казахстана важным условием развития таких решений остаются прозрачные правила и надзор."
+        ],
+        kz:[
+          "Токенизация активке құқықтарды цифрлық түрде ұсынуды білдіреді. Теориялық тұрғыдан бұл кейбір активтерді есепке алуды, беруді және бөлшектеп иеленуді жеңілдетуі мүмкін.",
+          "Алайда технология реттеу, киберқауіпсіздік, инвесторларды қорғау және цифрлық құқықтарды заңды тану мәселелерімен байланысты.",
+          "Қазақстанның қаржы нарығында мұндай шешімдерді дамыту үшін ашық ережелер мен қадағалау маңызды."
+        ]
+      },
+      sources:[
+        {name:"Astana International Financial Centre",url:"https://aifc.kz/"},
+        {name:"KASE",url:"https://kase.kz/"}
+      ]
+    },
+    {
+      category:{ru:"СТАРТАПЫ",kz:"СТАРТАПТАР"},
+      title:{ru:"Казахстанский IT-экспорт: возможности за пределами страны",kz:"Қазақстандық IT-экспорт: елден тыс мүмкіндіктер"},
+      lead:{ru:"Цифровые продукты позволяют компаниям выходить на международные рынки без традиционной инфраструктуры.",kz:"Цифрлық өнімдер компанияларға дәстүрлі инфрақұрылымсыз халықаралық нарықтарға шығуға мүмкіндік береді."},
+      paragraphs:{
+        ru:[
+          "IT-компании могут масштабировать продукты на зарубежные рынки быстрее многих традиционных отраслей. Но для этого нужны конкурентоспособный продукт, команда и понимание требований клиентов.",
+          "Экспорт цифровых услуг зависит от качества разработки, международных продаж, защиты данных и поддержки пользователей.",
+          "Стартап-экосистема, образовательные программы и доступ к инвестициям могут помочь казахстанским командам расти за пределами внутреннего рынка."
+        ],
+        kz:[
+          "IT-компаниялар өнімдерін көптеген дәстүрлі салаларға қарағанда шетелдік нарықтарға жылдамырақ шығара алады. Ол үшін бәсекеге қабілетті өнім, команда және клиенттердің талаптарын түсіну қажет.",
+          "Цифрлық қызметтер экспорты әзірлеу сапасына, халықаралық сатылымға, деректерді қорғауға және пайдаланушыларға қолдау көрсетуге байланысты.",
+          "Стартап экожүйесі, білім беру бағдарламалары және инвестицияларға қолжетімділік қазақстандық командалардың ішкі нарықтан тыс өсуіне көмектеседі."
+        ]
+      },
+      sources:[
+        {name:"Astana Hub",url:"https://astanahub.com/"},
+        {name:"QazTrade",url:"https://qaztrade.org.kz/"}
+      ]
+    }
+  ]
+},
+{
+  id:"2026-11-04",year:2026,month:10,week:4,
+  date:"22–30 ноября 2026",
+  title:{ru:"Итоги ноября",kz:"Қараша қорытындылары"},
+  subtitle:{ru:"Экономика, государство и предпринимательство",kz:"Экономика, мемлекет және кәсіпкерлік"},
+  description:{ru:"Главные направления развития страны и бизнеса.",kz:"Ел мен бизнестің дамуының негізгі бағыттары."},
+  articles:[
+    {
+      category:{ru:"ГОСУДАРСТВО",kz:"МЕМЛЕКЕТ"},
+      title:{ru:"Бюджет и приоритеты развития Казахстана",kz:"Бюджет және Қазақстан дамуының басымдықтары"},
+      lead:{ru:"Государственный бюджет отражает приоритеты страны и определяет возможности финансирования важных направлений.",kz:"Мемлекеттік бюджет елдің басымдықтарын көрсетіп, маңызды бағыттарды қаржыландыру мүмкіндіктерін айқындайды."},
+      paragraphs:{
+        ru:[
+          "Бюджетная политика влияет на инфраструктуру, образование, здравоохранение, социальную поддержку и развитие регионов. Поэтому обсуждение бюджета имеет значение не только для государства, но и для бизнеса.",
+          "Предпринимателям важно понимать налоговую среду, государственные расходы и направления поддержки. Эти факторы могут влиять на спрос, инвестиции и деловую активность.",
+          "Качество бюджетного планирования зависит от прозрачности расходов, оценки эффективности программ и долгосрочных приоритетов."
+        ],
+        kz:[
+          "Бюджет саясаты инфрақұрылымға, білімге, денсаулық сақтауға, әлеуметтік қолдауға және өңірлердің дамуына әсер етеді. Сондықтан бюджетті талқылау мемлекет үшін ғана емес, бизнес үшін де маңызды.",
+          "Кәсіпкерлер үшін салықтық ортаны, мемлекеттік шығындарды және қолдау бағыттарын түсіну маңызды. Бұл факторлар сұранысқа, инвестицияларға және іскерлік белсенділікке әсер етуі мүмкін.",
+          "Бюджетті жоспарлау сапасы шығындардың ашықтығына, бағдарламалардың тиімділігін бағалауға және ұзақ мерзімді басымдықтарға байланысты."
+        ]
+      },
+      sources:[
+        {name:"Министерство финансов РК",url:"https://www.gov.kz/memleket/entities/minfin"},
+        {name:"Открытый бюджет",url:"https://budget.egov.kz/"}
+      ]
+    },
+    {
+      category:{ru:"ПРЕДПРИНИМАТЕЛЬСТВО",kz:"КӘСІПКЕРЛІК"},
+      title:{ru:"Малый бизнес: как меняются условия для предпринимателей",kz:"Шағын бизнес: кәсіпкерлерге арналған жағдайлар қалай өзгеруде?"},
+      lead:{ru:"Для небольших компаний важны доступ к финансированию, понятное регулирование и снижение административных барьеров.",kz:"Шағын компаниялар үшін қаржыға қолжетімділік, түсінікті реттеу және әкімшілік кедергілерді азайту маңызды."},
+      paragraphs:{
+        ru:[
+          "Малый и средний бизнес создаёт рабочие места, развивает местные рынки и формирует конкурентную среду. Его устойчивость зависит от доступа к капиталу и способности адаптироваться к изменениям.",
+          "Предприниматели сталкиваются с вопросами налогообложения, аренды, кадров, цифровых сервисов и взаимодействия с государственными органами.",
+          "Доступные консультации, понятные процедуры и развитие предпринимательских навыков помогают бизнесу становиться устойчивее."
+        ],
+        kz:[
+          "Шағын және орта бизнес жұмыс орындарын құрып, жергілікті нарықтарды дамытады және бәсекелестік ортаны қалыптастырады. Оның тұрақтылығы капиталға қолжетімділікке және өзгерістерге бейімделу қабілетіне байланысты.",
+          "Кәсіпкерлер салық салу, жалға алу, кадрлар, цифрлық сервистер және мемлекеттік органдармен өзара іс-қимыл мәселелеріне тап болады.",
+          "Қолжетімді кеңес беру, түсінікті рәсімдер және кәсіпкерлік дағдыларды дамыту бизнестің тұрақтылығын арттыруға көмектеседі."
+        ]
+      },
+      sources:[
+        {name:"Министерство национальной экономики РК",url:"https://www.gov.kz/memleket/entities/economy"},
+        {name:"Даму",url:"https://damu.kz/"}
+      ]
+    },
+    {
+      category:{ru:"АНАЛИТИКА",kz:"ТАЛДАУ"},
+      title:{ru:"Деловая активность: что будет определять следующий год",kz:"Іскерлік белсенділік: келесі жылды не айқындайды?"},
+      lead:{ru:"Инвестиции, производительность и доверие бизнеса могут стать важными факторами экономического развития.",kz:"Инвестициялар, өнімділік және бизнес сенімі экономикалық дамудың маңызды факторларына айналуы мүмкін."},
+      paragraphs:{
+        ru:[
+          "Экономическая активность складывается из множества факторов: потребительского спроса, инвестиций, экспорта, стоимости кредитов и ситуации на внешних рынках.",
+          "Компании всё чаще обращают внимание на производительность, цифровизацию процессов и устойчивость цепочек поставок. Это помогает снижать издержки и быстрее реагировать на изменения.",
+          "В следующем году важными задачами для бизнеса останутся повышение эффективности, развитие человеческого капитала и поиск новых рынков."
+        ],
+        kz:[
+          "Экономикалық белсенділік тұтынушылық сұраныс, инвестициялар, экспорт, несие құны және сыртқы нарықтардағы жағдай сияқты көптеген факторлардан қалыптасады.",
+          "Компаниялар өнімділікке, үдерістерді цифрландыруға және жеткізу тізбектерінің тұрақтылығына көбірек көңіл бөледі. Бұл шығындарды азайтып, өзгерістерге жылдам жауап беруге көмектеседі.",
+          "Келесі жылы бизнес үшін тиімділікті арттыру, адами капиталды дамыту және жаңа нарықтарды іздеу маңызды міндеттер болып қала береді."
+        ]
+      },
+      sources:[
+        {name:"Бюро национальной статистики",url:"https://stat.gov.kz/"},
+        {name:"Национальный Банк Казахстана",url:"https://nationalbank.kz/"}
+      ]
+    }
+  ]
+}
+];
+
+// =====================================================
+// АРХИВ: МЕСЯЦЫ, НЕДЕЛИ, ПОИСК
+// =====================================================
+
+const MONTHS = [
+  {ru:"Январь",kz:"Қаңтар"},
+  {ru:"Февраль",kz:"Ақпан"},
+  {ru:"Март",kz:"Наурыз"},
+  {ru:"Апрель",kz:"Сәуір"},
+  {ru:"Май",kz:"Мамыр"},
+  {ru:"Июнь",kz:"Маусым"},
+  {ru:"Июль",kz:"Шілде"},
+  {ru:"Август",kz:"Тамыз"},
+  {ru:"Сентябрь",kz:"Қыркүйек"},
+  {ru:"Октябрь",kz:"Қазан"},
+  {ru:"Ноябрь",kz:"Қараша"},
+  {ru:"Декабрь",kz:"Желтоқсан"}
+];
+
+function getText(value){
+  if(typeof value==="string")return value;
+  return value?.[currentLanguage] || value?.ru || "";
+}
+
+function renderMonths(){
+  const year=Number(document.getElementById("yearSelect").value);
+  const tabs=document.getElementById("monthTabs");
+  tabs.innerHTML="";
+
+  const available=[...new Set(
+    MAGAZINES.filter(m=>m.year===year).map(m=>m.month)
+  )].sort((a,b)=>a-b);
+
+  if(!available.includes(selectedMonth)){
+    selectedMonth=available.length?available[available.length-1]:0;
+  }
+
+  available.forEach(month=>{
+    const button=document.createElement("button");
+    button.className="month-tab"+(month===selectedMonth?" active":"");
+    button.textContent=MONTHS[month][currentLanguage];
+    button.onclick=()=>{
+      selectedMonth=month;
+      renderMonths();
+    };
+    tabs.appendChild(button);
+  });
+
+  document.getElementById("monthTitle").textContent =
+    available.length ? MONTHS[selectedMonth][currentLanguage]+" "+year : "";
+
+  renderIssues();
+}
+
+function renderIssues(){
+  const year=Number(document.getElementById("yearSelect").value);
+  const query=document.getElementById("searchInput").value.toLowerCase().trim();
+  const grid=document.getElementById("issueGrid");
+
+  const issues=MAGAZINES.filter(m=>{
+    if(m.year!==year || m.month!==selectedMonth)return false;
+    const text=[
+      getText(m.title),getText(m.subtitle),getText(m.description),m.date
+    ].join(" ").toLowerCase();
+    return text.includes(query);
+  }).sort((a,b)=>a.week-b.week);
+
+  grid.innerHTML="";
+
+  if(!issues.length){
+    grid.innerHTML=`<div class="empty-state">${translations[currentLanguage].noResults}</div>`;
+    return;
+  }
+
+  issues.forEach(issue=>{
+    const card=document.createElement("article");
+    card.className="issue-card";
+    card.innerHTML=`
+      <div class="cover">
+        <div class="cover-top">
+          <span>QAZAQ BUSINESS</span>
+          <span>${issue.year}</span>
+        </div>
+        <h3>${getText(issue.title)}</h3>
+        <div class="cover-bottom">${getText(issue.subtitle)}</div>
+      </div>
+      <div class="issue-info">
+        <h4>${getText(issue.title)}</h4>
+        <p>${getText(issue.description)}</p>
+        <div class="issue-meta">
+          <span>${translations[currentLanguage].week} ${issue.week} · ${issue.date}</span>
+          <button class="open-btn" onclick="openMagazine('${issue.id}')">
+            ${translations[currentLanguage].open} →
+          </button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// =====================================================
+// ПРОСМОТР ПОЛНОГО ВЫПУСКА
+// =====================================================
+
+function openMagazine(id){
+  const issue=MAGAZINES.find(m=>m.id===id);
+  if(!issue)return;
+
+  const content=document.getElementById("viewerContent");
+  const articles=issue.articles || [];
+
+  let html=`
+    <div class="magazine-cover">
+      <div class="brand">QAZAQ BUSINESS</div>
+      <div>
+        <div class="eyebrow">${issue.year} · ${issue.date}</div>
+        <h1>${getText(issue.title)}</h1>
+        <p class="cover-subtitle">${getText(issue.subtitle)}</p>
+      </div>
+      <div class="cover-date">BUSINESS · ECONOMY · FUTURE</div>
+    </div>
+
+    <div class="contents">
+      <div class="eyebrow">${translations[currentLanguage].contents}</div>
+      <h2>${getText(issue.title)}</h2>
+      ${articles.map((article,index)=>`
+        <div class="contents-item">
+          <span>${String(index+1).padStart(2,"0")}. ${getText(article.title)}</span>
+          <span>${getText(article.category)}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  articles.forEach(article=>{
+    const paragraphs=article.paragraphs[currentLanguage] || article.paragraphs.ru;
+    html+=`
+      <article class="article">
+        <div class="category">${getText(article.category)}</div>
+        <h2>${getText(article.title)}</h2>
+        <div class="lead">${getText(article.lead)}</div>
+        ${paragraphs.map(p=>`<p>${p}</p>`).join("")}
+        <div class="source">
+          ${translations[currentLanguage].source}:
+          ${article.sources.map(s=>`
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a>
+          `).join(" · ")}
+        </div>
+      </article>
+    `;
+  });
+
+  html+=`
+    <div class="disclaimer">
+      ${translations[currentLanguage].disclaimer}
+    </div>
+  `;
+
+  content.innerHTML=html;
+  document.getElementById("viewer").classList.add("active");
+  document.body.style.overflow="hidden";
+  document.getElementById("viewer").scrollTop=0;
+}
+
+function closeMagazine(){
+  document.getElementById("viewer").classList.remove("active");
+  document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeMagazine();
+});
+
+// =====================================================
+// ЗАПУСК
+// =====================================================
+
+applyTranslations();
+renderMonths();
+</script>
+
+</body>
+</html>
